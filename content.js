@@ -852,7 +852,7 @@ window.SITE_CONTENT = {
     role: "Founder / Treasurer / Social Media Manager",
     logo: "assets/nnmhf-logo.webp",
     // The head symbol from the logo, used as the floating background graphic in the Foundation section.
-    mark: "assets/nnmhf-head.webp",
+    mark: "assets/nnmhf-head-v2.webp",
     mission: "The foundation is dedicated to ending the stigma around mental illness — through awareness, community events, mental health education and scholarships.",
     personal: "I started the foundation in 2019 and have run its digital presence and its treasury ever since — the campaigns, the events, the fundraising and the conversations that happen around them. Together we've raised more than $40,000.",
     // From nnmhf.org. Edit freely; "link" is optional.
