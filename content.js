@@ -1,0 +1,686 @@
+/* =====================================================================
+   MICHAEL CEVOLI — SITE CONTENT
+   ---------------------------------------------------------------------
+   This is the ONLY file you need to edit to update the website.
+   Every section, project, video, skill and link is read from here.
+
+   Rules of thumb
+   • status: "published" shows an entry to visitors. "draft" hides it.
+   • Leave a field as "" (empty) or [] (empty list) and it simply won't
+     render — no empty boxes, no broken images.
+   • Owner preview: press  Shift + D  on the site to see draft entries
+     (marked DRAFT). Press it again to hide them. Visitors never see
+     drafts unless they know the shortcut, and drafts are labelled.
+   • Full instructions: docs/CONTENT-GUIDE.md
+   ===================================================================== */
+
+window.SITE_CONTENT = {
+
+  /* ---------------------------------------------------------------
+     IDENTITY
+     --------------------------------------------------------------- */
+  person: {
+    name: "Michael Cevoli",
+    firstName: "Michael",
+    lastName: "Cevoli",
+    title: "Digital Marketing & Creative Strategist",
+    disciplines: ["Marketing", "Content", "Strategy", "Analytics"],
+    tagline: "Creativity backed by data.",
+    location: "New Jersey, USA",
+    locationLong: "New Jersey, United States",
+    email: "michael@cevoli.net",
+    // Paste your full LinkedIn URL here, e.g. "https://www.linkedin.com/in/your-handle/".
+    // While empty, LinkedIn links stay hidden.
+    linkedin: "",
+    portrait: "assets/portrait.webp",
+    portraitAlt: "Illustrated portrait of Michael Cevoli in a blue and cyan ink style",
+  },
+
+  /* ---------------------------------------------------------------
+     SITE SETTINGS
+     --------------------------------------------------------------- */
+  site: {
+    // Your live address once deployed. Used for canonical URLs, sitemap and social previews.
+    url: "https://cevoli.net/",
+    // The opening sequence plays once per browser session and can always be skipped.
+    introOncePerSession: true,
+  },
+
+  /* ---------------------------------------------------------------
+     BACKGROUND MUSIC (optional)
+     Plays through YouTube's own player when a visitor turns sound on.
+     Sound is always OFF until the visitor presses the speaker button.
+     The player stays visible in a small "Now playing" window, as
+     YouTube's embed rules require; visitors can stop it any time.
+     Music pauses automatically while a portfolio video plays.
+     Leave youtube "" to use the built-in synthesized ambience instead.
+     --------------------------------------------------------------- */
+  music: {
+    youtube: "https://youtu.be/t9TdQCdtUeo",
+    title: "",     // optional, e.g. "Song Title — Artist" (shown in the window)
+    volume: 35,    // 0–100
+  },
+
+  /* ---------------------------------------------------------------
+     CONTACT FORM DELIVERY
+     provider:
+       "none"      – form opens the visitor's email app with the message
+                     filled in (works everywhere, no account needed).
+       "netlify"   – Netlify Forms. Works automatically once deployed on
+                     Netlify; turn on email notifications in Netlify.
+       "formspree" – set endpoint to your Formspree form URL,
+                     e.g. "https://formspree.io/f/abcdwxyz".
+       "web3forms" – set accessKey to your Web3Forms access key.
+     --------------------------------------------------------------- */
+  contactForm: {
+    provider: "none",
+    endpoint: "",
+    accessKey: "",
+  },
+
+  /* ---------------------------------------------------------------
+     ANALYTICS (optional, privacy-friendly)
+     provider: "none" | "plausible" | "ga4"
+       plausible → id is your domain, e.g. "cevoli.net"
+       ga4       → id is your Measurement ID, e.g. "G-XXXXXXX"
+     Tracked: project views, video plays/completions, résumé downloads,
+     contact clicks, form submissions, section views, outbound links.
+     No names, emails or messages are ever sent to analytics.
+     --------------------------------------------------------------- */
+  analytics: {
+    provider: "none",
+    id: "",
+  },
+
+  /* ---------------------------------------------------------------
+     RÉSUMÉ
+     Drop your PDF into /resume/ and put its path here, e.g.
+     "resume/Michael-Cevoli-Resume.pdf". Replace the file any time —
+     keep the same name and nothing else needs to change.
+     While empty, the Résumé section shows the web résumé below, with a
+     "Save as PDF" button.
+     --------------------------------------------------------------- */
+  resume: {
+    pdf: "",
+    updated: "",
+  },
+
+  /* ---------------------------------------------------------------
+     MAIN MENU — order, labels and the line shown when highlighted
+     --------------------------------------------------------------- */
+  menu: [
+    { id: "profile",    label: "Profile",    line: "Meet the strategist behind the work." },
+    { id: "experience", label: "Experience", line: "Explore my professional journey." },
+    { id: "portfolio",  label: "Portfolio",  line: "Discover the campaigns, concepts and creative work." },
+    { id: "videos",     label: "Videos",     line: "Watch my creative work in motion." },
+    { id: "skills",     label: "Skills",     line: "Explore my marketing and technical capabilities." },
+    { id: "results",    label: "Results",    line: "See the numbers behind the strategy." },
+    { id: "foundation", label: "Foundation", line: "Discover the mission that matters to me." },
+    { id: "resume",     label: "Resume",     line: "Review my professional qualifications." },
+    { id: "contact",    label: "Contact",    line: "Let's create something together." },
+  ],
+
+  /* ---------------------------------------------------------------
+     PROFILE
+     --------------------------------------------------------------- */
+  profile: {
+    headline: "I build marketing that people notice — and numbers that prove it worked.",
+    bio: [
+      "I'm Michael Cevoli, a New Jersey-based marketer who works where creative instinct meets measurable performance. My career has taken me through legal services, manufacturing, media, recruitment marketing, business operations and nonprofit leadership — and in every one of those rooms, my job has come down to the same thing: getting the right message in front of the right people, then reading the results honestly.",
+      "Most recently, as temporary Marketing Director for a New Jersey law firm, I ran its content program across the website, blog and social channels. Within 90 days, organic impressions were up 2,300% and social engagement up 17,000%. Before that I led social strategy for INDASA USA, grew audiences for Hunt Scanlon Media and ran recruitment campaigns for national employers at Kelly OCG.",
+      "My background in finance and operations shapes how I market. I've managed budgets, forecasts and a $6 million operating account, so I think about campaigns the way a business owner does: what does it cost, what does it return and what do we do next.",
+    ],
+    mission: "Since 2020 I've led The Nicholas Negron Mental Health Foundation, which I founded to raise mental health awareness, bring people together and support students through scholarships. It's the work that keeps me honest about why communication matters: the right message, delivered well, can reach someone who needs it.",
+    expertise: [
+      "Multi-platform content campaigns",
+      "Organic social media growth",
+      "SEO and website content",
+      "Editorial planning",
+      "Recruitment marketing",
+      "Performance reporting and analysis",
+      "Budgeting, forecasting and financial reporting",
+      "Nonprofit leadership and community outreach",
+    ],
+    interests: [
+      "Short-form video and storytelling",
+      "Using data to sharpen creative decisions",
+      "AI-assisted creative workflows",
+      "Mental health awareness",
+    ],
+    education: [
+      { school: "Fairfield University", degree: "Bachelor of Science", detail: "" },
+    ],
+    leadership: [
+      "Founder, The Nicholas Negron Mental Health Foundation (2020 – present)",
+      "Marketing Director, Sarno da Costa D'Aniello Maceri Webb LLC (2026)",
+      "Director of Finance & Marketing, Hunt Scanlon Media (2025)",
+    ],
+  },
+
+  /* ---------------------------------------------------------------
+     EXPERIENCE — newest first
+     --------------------------------------------------------------- */
+  experience: [
+    {
+      id: "sarno",
+      company: "Sarno da Costa D'Aniello Maceri Webb LLC",
+      short: "Sarno da Costa",
+      role: "Marketing Director — Temporary",
+      dates: "January 2026 – May 2026",
+      location: "Roseland, NJ",
+      industry: "Legal services",
+      highlights: [
+        "Increased organic impressions by 2,300% within 90 days.",
+        "Increased social media engagement by 17,000% within 90 days.",
+      ],
+      duties: [
+        "Developed multi-platform content campaigns.",
+        "Managed website, blog and social media content.",
+        "Created attorney profiles and testimonial content.",
+        "Managed editorial calendars.",
+        "Supported SEO and online reputation initiatives.",
+        "Conducted lead-generation research.",
+        "Evaluated campaign performance.",
+      ],
+      skills: ["Content strategy", "Organic social", "SEO", "Editorial planning", "Reputation management", "Performance analysis"],
+      projects: ["law-firm-organic-growth", "legal-content-seo", "attorney-video-content"],
+    },
+    {
+      id: "hunt-scanlon",
+      company: "Hunt Scanlon Media",
+      short: "Hunt Scanlon",
+      role: "Director of Finance & Marketing — Consultant",
+      dates: "September 2025 – November 2025",
+      location: "Greenwich, CT",
+      industry: "Media & publishing",
+      highlights: [],
+      duties: [
+        "Developed email, social media, SEO and branded content campaigns.",
+        "Supported subscriber growth and audience engagement.",
+        "Analyzed marketing and financial performance.",
+        "Supported executive decision-making.",
+        "Directed financial reporting, budgeting and forecasting.",
+        "Supported CRM initiatives.",
+      ],
+      skills: ["Email marketing", "Branded content", "SEO", "CRM", "Financial reporting", "Forecasting"],
+      projects: ["hunt-scanlon-audience"],
+    },
+    {
+      id: "indasa",
+      company: "INDASA USA",
+      short: "INDASA",
+      role: "Accounting & Marketing Manager",
+      dates: "April 2024 – August 2025",
+      location: "Fairfield, NJ",
+      industry: "Manufacturing",
+      highlights: [
+        "Increased social engagement and viewership by 60%.",
+        "Managed a $6 million operating account.",
+      ],
+      duties: [
+        "Led social media strategy.",
+        "Coordinated trade shows and digital promotions.",
+        "Administered customer credit lines.",
+        "Supported marketing campaigns and customer relationships.",
+      ],
+      skills: ["Social strategy", "Trade shows", "Digital promotions", "Account management", "Credit administration"],
+      projects: ["indasa-social-growth", "trade-show-marketing"],
+    },
+    {
+      id: "kelly",
+      company: "Kelly OCG",
+      short: "Kelly OCG",
+      role: "Marketing Specialist & Operations Manager",
+      dates: "December 2022 – December 2023",
+      location: "",
+      industry: "Recruitment marketing",
+      highlights: [],
+      duties: [
+        "Executed recruitment marketing campaigns.",
+        "Supported email, social media, SEO and paid advertising initiatives.",
+        "Managed job-advertising activities.",
+        "Supported client accounts including Toyota, Nissan, Beckman Coulter, Aldevron and L'Oréal.",
+      ],
+      skills: ["Recruitment marketing", "Paid media support", "Email", "SEO", "Job advertising"],
+      projects: ["recruitment-campaigns"],
+    },
+    {
+      id: "foundation",
+      company: "The Nicholas Negron Mental Health Foundation",
+      short: "NNMH Foundation",
+      role: "Founder & Social Media Manager",
+      dates: "May 2020 – Present",
+      location: "",
+      industry: "Nonprofit",
+      highlights: [],
+      duties: [
+        "Founded and developed the organization's digital presence.",
+        "Manage mental health awareness campaigns.",
+        "Coordinate fundraising and community outreach.",
+        "Promote scholarship opportunities.",
+        "Develop social media content.",
+        "Organize and promote community events.",
+      ],
+      skills: ["Nonprofit leadership", "Campaign management", "Fundraising", "Community outreach", "Event marketing"],
+      projects: ["mental-health-awareness", "foundation-fundraising-events", "scholarship-awareness"],
+    },
+  ],
+
+  /* ---------------------------------------------------------------
+     PORTFOLIO
+     categories: use any of the filter keys below.
+     Optional fields (leave empty to hide): challenge, audience, strategy,
+     execution, tools, results, gallery, videos, links, downloads.
+     gallery: [{ src: "media/projects/file.jpg", alt: "Describe the image" }]
+     links:   [{ label: "View campaign", url: "https://…" }]
+     downloads: [{ label: "Campaign brief (PDF)", url: "media/projects/brief.pdf" }]
+     videos:  list of video ids from the VIDEOS list below
+     concept: true marks independent/concept work with a visible label.
+     --------------------------------------------------------------- */
+  portfolioFilters: [
+    { key: "all",       label: "All work" },
+    { key: "social",    label: "Social media" },
+    { key: "video",     label: "Video production" },
+    { key: "digital",   label: "Digital marketing" },
+    { key: "design",    label: "Graphic design" },
+    { key: "copy",      label: "Copywriting" },
+    { key: "seo",       label: "SEO & website content" },
+    { key: "email",     label: "Email marketing" },
+    { key: "strategy",  label: "Campaign strategy" },
+    { key: "nonprofit", label: "Nonprofit" },
+    { key: "ai",        label: "AI & creative experiments" },
+  ],
+
+  projects: [
+    {
+      id: "law-firm-organic-growth",
+      status: "published",
+      title: "Law Firm Organic Social Growth",
+      org: "Sarno da Costa D'Aniello Maceri Webb LLC",
+      categories: ["social", "strategy", "digital"],
+      date: "2026",
+      thumbWord: "+17,000%",
+      overview: "A multi-platform organic content program for a New Jersey law firm, built and run over a 90-day window while I served as temporary Marketing Director.",
+      challenge: "",
+      audience: "",
+      strategy: "",
+      role: [
+        "Developed multi-platform content campaigns.",
+        "Managed website, blog and social media content.",
+        "Created attorney profiles and testimonial content.",
+        "Managed the editorial calendar.",
+        "Evaluated campaign performance.",
+      ],
+      execution: "",
+      tools: [],
+      results: [
+        { value: "+2,300%", label: "Organic impressions, within 90 days" },
+        { value: "+17,000%", label: "Social media engagement, within 90 days" },
+      ],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "legal-content-seo",
+      status: "published",
+      title: "Legal Content & SEO Strategy",
+      org: "Sarno da Costa D'Aniello Maceri Webb LLC",
+      categories: ["seo", "copy", "digital"],
+      date: "2026",
+      thumbWord: "SEO",
+      overview: "Website, blog and reputation content for a law firm, organised around an editorial calendar and supported by SEO and lead-generation research.",
+      challenge: "", audience: "", strategy: "",
+      role: [
+        "Managed website and blog content.",
+        "Supported SEO and online reputation initiatives.",
+        "Conducted lead-generation research.",
+        "Managed editorial calendars.",
+      ],
+      execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "attorney-video-content",
+      status: "draft",
+      title: "Attorney Profile & Testimonial Content",
+      org: "Sarno da Costa D'Aniello Maceri Webb LLC",
+      categories: ["video", "copy", "social"],
+      date: "2026",
+      thumbWord: "COUNSEL",
+      overview: "Attorney profiles and testimonial content created for the firm's website and social channels.",
+      challenge: "", audience: "", strategy: "",
+      role: ["Created attorney profiles and testimonial content."],
+      execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+      note: "TO COMPLETE: add samples or videos (with the firm's permission), then set status to published.",
+    },
+    {
+      id: "indasa-social-growth",
+      status: "published",
+      title: "INDASA Social Media Growth",
+      org: "INDASA USA",
+      categories: ["social", "strategy"],
+      date: "2024 – 2025",
+      thumbWord: "+60%",
+      overview: "Social media strategy for INDASA USA, an abrasives manufacturer, as part of a combined accounting and marketing role.",
+      challenge: "", audience: "", strategy: "",
+      role: ["Led social media strategy.", "Supported marketing campaigns and customer relationships."],
+      execution: "", tools: [],
+      results: [{ value: "+60%", label: "Social engagement and viewership" }],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "trade-show-marketing",
+      status: "published",
+      title: "Trade Show & Digital Promotions",
+      org: "INDASA USA",
+      categories: ["strategy", "digital"],
+      date: "2024 – 2025",
+      thumbWord: "EXPO",
+      overview: "Trade show coordination paired with digital promotions to extend each show's reach before and after the event.",
+      challenge: "", audience: "", strategy: "",
+      role: ["Coordinated trade shows and digital promotions."],
+      execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "hunt-scanlon-audience",
+      status: "published",
+      title: "Hunt Scanlon Audience Development",
+      org: "Hunt Scanlon Media",
+      categories: ["email", "seo", "strategy", "digital"],
+      date: "2025",
+      thumbWord: "AUDIENCE",
+      overview: "Email, social, SEO and branded content campaigns supporting subscriber growth and engagement for a recruiting-industry publisher.",
+      challenge: "", audience: "", strategy: "",
+      role: [
+        "Developed email, social media, SEO and branded content campaigns.",
+        "Supported subscriber growth and audience engagement.",
+        "Analyzed marketing and financial performance.",
+        "Supported CRM initiatives.",
+      ],
+      execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "recruitment-campaigns",
+      status: "published",
+      title: "Recruitment Marketing Campaigns",
+      org: "Kelly OCG",
+      categories: ["digital", "email", "strategy"],
+      date: "2022 – 2023",
+      thumbWord: "HIRING",
+      overview: "Recruitment marketing and job advertising supporting client accounts including Toyota, Nissan, Beckman Coulter, Aldevron and L'Oréal.",
+      challenge: "", audience: "", strategy: "",
+      role: [
+        "Executed recruitment marketing campaigns.",
+        "Supported email, social media, SEO and paid advertising initiatives.",
+        "Managed job-advertising activities.",
+      ],
+      execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "mental-health-awareness",
+      status: "published",
+      title: "Mental Health Awareness Campaigns",
+      org: "The Nicholas Negron Mental Health Foundation",
+      categories: ["nonprofit", "social", "copy"],
+      date: "2020 – Present",
+      thumbWord: "AWARE",
+      overview: "Ongoing awareness campaigns and social content for the foundation I founded in 2020.",
+      challenge: "", audience: "", strategy: "",
+      role: ["Manage mental health awareness campaigns.", "Develop social media content."],
+      execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "foundation-fundraising-events",
+      status: "published",
+      title: "Fundraising & Event Marketing",
+      org: "The Nicholas Negron Mental Health Foundation",
+      categories: ["nonprofit", "strategy"],
+      date: "2020 – Present",
+      thumbWord: "TOGETHER",
+      overview: "Promotion and coordination for the foundation's community events and fundraising activities, from trivia nights to community walks.",
+      challenge: "", audience: "", strategy: "",
+      role: ["Coordinate fundraising and community outreach.", "Organize and promote community events."],
+      execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "scholarship-awareness",
+      status: "published",
+      title: "Scholarship Awareness Campaigns",
+      org: "The Nicholas Negron Mental Health Foundation",
+      categories: ["nonprofit", "social", "copy"],
+      date: "2020 – Present",
+      thumbWord: "SCHOLAR",
+      overview: "Campaigns that make students aware of the foundation's scholarship opportunities.",
+      challenge: "", audience: "", strategy: "",
+      role: ["Promote scholarship opportunities."],
+      execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+    },
+    {
+      id: "short-form-video",
+      status: "draft",
+      title: "Short-Form Video Production",
+      org: "",
+      categories: ["video", "social"],
+      date: "",
+      thumbWord: "REEL",
+      overview: "",
+      challenge: "", audience: "", strategy: "",
+      role: [], execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+      note: "TO COMPLETE: add your short-form videos to the VIDEOS list, reference their ids here, write the overview, then publish.",
+    },
+    {
+      id: "ai-creative",
+      status: "draft",
+      concept: true,
+      title: "AI-Assisted Creative Projects",
+      org: "Independent",
+      categories: ["ai", "design"],
+      date: "",
+      thumbWord: "AI",
+      overview: "",
+      challenge: "", audience: "", strategy: "",
+      role: [], execution: "", tools: [], results: [],
+      gallery: [], videos: [], links: [], downloads: [],
+      note: "TO COMPLETE: add concept pieces and describe your process. This entry is labelled CONCEPT WORK when published.",
+    },
+  ],
+
+  /* ---------------------------------------------------------------
+     VIDEOS
+     platform: "youtube" | "vimeo" | "tiktok" | "instagram" | "file"
+       youtube   → any YouTube or YouTube Shorts link
+       vimeo     → any vimeo.com link
+       tiktok    → a tiktok.com/@user/video/123… link
+       instagram → an instagram.com/reel/… or /p/… link
+       file      → an .mp4 or .webm path (e.g. "media/videos/clip.mp4")
+                   or a cloud URL ending in .mp4/.webm
+     aspect: "16:9" | "9:16" | "1:1" | "4:5"
+     thumbnail: optional image path. YouTube thumbnails load automatically.
+     captions: optional .vtt file for "file" videos.
+     metrics: leave a value "" to hide it.
+     order: lower numbers appear first.
+     --------------------------------------------------------------- */
+  videoFilters: [
+    { key: "all",      label: "All" },
+    { key: "brand",    label: "Brand" },
+    { key: "social",   label: "Social" },
+    { key: "nonprofit",label: "Nonprofit" },
+    { key: "legal",    label: "Legal" },
+  ],
+
+  // The showreel slot sits above the gallery. Add a video id once you have a reel.
+  showreel: { videoId: "", title: "Showreel", line: "Two minutes of work, start to finish." },
+
+  videos: [
+    {
+      id: "site-ident",
+      status: "draft",
+      title: "MC Ident — Sample Clip",
+      description: "An original four-second brand sting made for this site. It's here so you can test the player; replace it with real work and delete this entry.",
+      platform: "file",
+      url: "media/videos/mc-ident.mp4",
+      thumbnail: "",
+      captions: "",
+      aspect: "16:9",
+      category: ["brand"],
+      client: "Michael Cevoli",
+      date: "2026",
+      featured: true,
+      order: 99,
+      contribution: "Concept, motion design",
+      metrics: { views: "", engagement: "", results: "" },
+    },
+    /* EXAMPLES — copy one, fill it in, set status to "published".
+    {
+      id: "firm-testimonial",
+      status: "published",
+      title: "Client Testimonial Series",
+      description: "…",
+      platform: "youtube",
+      url: "https://www.youtube.com/watch?v=VIDEO_ID",
+      aspect: "16:9",
+      category: ["legal"],
+      client: "…",
+      date: "2026",
+      featured: false,
+      order: 1,
+      contribution: "Script, shoot direction, edit",
+      metrics: { views: "", engagement: "", results: "" },
+    },
+    { … platform: "youtube",   url: "https://youtube.com/shorts/ID", aspect: "9:16" },
+    { … platform: "vimeo",     url: "https://vimeo.com/123456789" },
+    { … platform: "tiktok",    url: "https://www.tiktok.com/@user/video/7300000000000000000", aspect: "9:16" },
+    { … platform: "instagram", url: "https://www.instagram.com/reel/ABC123/", aspect: "9:16" },
+    { … platform: "file",      url: "media/videos/walk-recap.mp4", captions: "media/videos/walk-recap.vtt" },
+    */
+  ],
+
+  /* ---------------------------------------------------------------
+     SKILLS — each category lists where the skill was actually used
+     --------------------------------------------------------------- */
+  skills: [
+    {
+      id: "strategy", name: "Marketing Strategy", glyph: "STR",
+      items: ["Digital Marketing", "Campaign Development", "Brand Awareness", "Audience Growth", "Market Research", "Competitor Analysis", "Lead-Generation Research"],
+      evidence: [
+        { text: "Built the multi-platform campaigns behind +2,300% organic impressions in 90 days.", ref: "sarno" },
+        { text: "Conducted lead-generation research for a law firm.", ref: "sarno" },
+        { text: "Supported subscriber growth and audience engagement for a media publisher.", ref: "hunt-scanlon" },
+      ],
+    },
+    {
+      id: "creative", name: "Creative", glyph: "CRE",
+      items: ["Content Creation", "Social Media Strategy", "Copywriting", "Video Content", "Creative Direction", "Editorial Planning", "Website Content"],
+      evidence: [
+        { text: "Managed website, blog and social content plus editorial calendars.", ref: "sarno" },
+        { text: "Created attorney profiles and testimonial content.", ref: "sarno" },
+        { text: "Led social media strategy for a manufacturer, lifting engagement and viewership 60%.", ref: "indasa" },
+      ],
+    },
+    {
+      id: "analytics", name: "Analytics", glyph: "ANA",
+      items: ["Google Analytics", "Power BI", "Excel", "Campaign Reporting", "Performance Analysis", "A/B Testing", "Financial Reporting"],
+      evidence: [
+        { text: "Evaluated campaign performance across channels.", ref: "sarno" },
+        { text: "Analyzed marketing and financial performance for executive decisions.", ref: "hunt-scanlon" },
+        { text: "Certified in Google Analytics 360, Advanced Google Analytics and Google Analytics for Power Users.", ref: "certs" },
+      ],
+    },
+    {
+      id: "channels", name: "Digital Channels", glyph: "CHN",
+      items: ["SEO", "Email Marketing", "Organic Social Media", "Paid Media Support", "Recruitment Marketing", "CRM & Marketing Automation"],
+      evidence: [
+        { text: "Ran email, social, SEO and branded content campaigns.", ref: "hunt-scanlon" },
+        { text: "Supported email, social, SEO and paid advertising for recruitment clients.", ref: "kelly" },
+        { text: "Supported SEO and online reputation initiatives.", ref: "sarno" },
+      ],
+    },
+    {
+      id: "business", name: "Business & Leadership", glyph: "LDR",
+      items: ["Project Coordination", "Budget Management", "Executive Reporting", "Event Coordination", "Cross-Functional Collaboration", "Nonprofit Leadership"],
+      evidence: [
+        { text: "Managed a $6 million operating account and administered customer credit lines.", ref: "indasa" },
+        { text: "Directed financial reporting, budgeting and forecasting.", ref: "hunt-scanlon" },
+        { text: "Founded and lead a mental health nonprofit since 2020.", ref: "foundation" },
+      ],
+    },
+  ],
+
+  certifications: [
+    { name: "Google Analytics 360", issuer: "Google" },
+    { name: "Advanced Google Analytics", issuer: "Google" },
+    { name: "Google Analytics for Power Users", issuer: "Google" },
+    { name: "Amazon Ads Advanced Retail Certification", issuer: "Amazon Ads" },
+    { name: "Amazon DSP Advanced Certification", issuer: "Amazon Ads" },
+    { name: "LinkedIn SEO Foundations", issuer: "LinkedIn Learning" },
+    { name: "Mental Health First Aider", issuer: "" },
+  ],
+
+  /* ---------------------------------------------------------------
+     RESULTS — verified figures only
+     kind: "marketing" or "financial" (shown in separate bands)
+     multiplier: used for the scale graphic (after ÷ before).
+     --------------------------------------------------------------- */
+  results: [
+    {
+      kind: "marketing", value: 2300, prefix: "+", suffix: "%",
+      label: "Organic impressions", sub: "Achieved within 90 days",
+      org: "Sarno da Costa D'Aniello Maceri Webb LLC", multiplier: 24,
+      context: "As temporary Marketing Director, I ran the firm's content program across website, blog and social channels. A 2,300% increase means the firm's organic impressions grew to roughly 24 times their starting level within 90 days.",
+      project: "law-firm-organic-growth",
+    },
+    {
+      kind: "marketing", value: 17000, prefix: "+", suffix: "%",
+      label: "Social media engagement", sub: "Achieved within 90 days",
+      org: "Sarno da Costa D'Aniello Maceri Webb LLC", multiplier: 171,
+      context: "Same firm, same 90 days. Attorney profiles, testimonial content and a steady editorial calendar took social engagement to about 171 times where it began.",
+      project: "law-firm-organic-growth",
+    },
+    {
+      kind: "marketing", value: 60, prefix: "+", suffix: "%",
+      label: "Social engagement & viewership", sub: "INDASA USA",
+      org: "INDASA USA", multiplier: 1.6,
+      context: "Leading social media strategy for an industrial abrasives manufacturer, I grew engagement and viewership by 60% — 1.6 times the previous level — alongside trade show and digital promotion work.",
+      project: "indasa-social-growth",
+    },
+    {
+      kind: "financial", value: 6000000, prefix: "$", suffix: "",
+      label: "Operating account managed", sub: "Financial and operational responsibility",
+      org: "INDASA USA", multiplier: 0,
+      context: "In my accounting role at INDASA USA I managed a $6 million operating account and administered customer credit lines. This is financial stewardship — not advertising spend, revenue generated or a marketing budget.",
+      project: "",
+    },
+  ],
+
+  /* ---------------------------------------------------------------
+     FOUNDATION
+     --------------------------------------------------------------- */
+  foundation: {
+    name: "The Nicholas Negron Mental Health Foundation",
+    founded: "2020",
+    role: "Founder & Social Media Manager",
+    mission: "The foundation raises awareness of mental health, brings people together around it and helps students through scholarship opportunities.",
+    personal: "I started the foundation in May 2020 and have run its digital presence ever since — the campaigns, the events, the fundraising and the conversations that happen around them.",
+    initiatives: [
+      { name: "Awareness campaigns", text: "Social campaigns that keep mental health part of the everyday conversation." },
+      { name: "Trivia nights", text: "Community fundraisers that are as much about connection as about the cause." },
+      { name: "Community walks", text: "Events that bring supporters together in person." },
+      { name: "Scholarships", text: "Scholarship opportunities promoted to students in the community." },
+    ],
+    // Add event recaps here. Each can have photos and video ids.
+    // { status: "published", title: "Community Walk 2026", date: "May 2026",
+    //   text: "…", photos: [{ src: "media/foundation/walk-1.jpg", alt: "…" }], videos: [] }
+    events: [],
+    future: "",
+    website: "",   // foundation website, if any
+    donate: "",    // donation page URL, if any
+    instagram: "", // foundation social link, if any
+  },
+};
