@@ -243,7 +243,7 @@ window.SITE_CONTENT = {
         "Executed recruitment marketing campaigns.",
         "Supported email, social media, SEO and paid advertising initiatives.",
         "Managed job-advertising activities.",
-        "Supported client accounts including Toyota, Nissan, Beckman Coulter, Aldevron and L'Oréal.",
+        "Supported client accounts including Toyota, Nissan, John Deere, Beckman Coulter, Aldevron and L'Oréal.",
         "Managed marketing operations in Salesforce and Marketo.",
       ],
       skills: ["Recruitment marketing", "Paid media support", "Email", "SEO", "Job advertising", "Salesforce", "Marketo", "Operations"],
@@ -415,7 +415,7 @@ window.SITE_CONTENT = {
       categories: ["digital", "email", "strategy"],
       date: "2022 – 2023",
       thumbWord: "HIRING",
-      overview: "Recruitment marketing and job advertising supporting client accounts including Toyota, Nissan, Beckman Coulter, Aldevron and L'Oréal.",
+      overview: "Recruitment marketing and job advertising supporting client accounts including Toyota, Nissan, John Deere, Beckman Coulter, Aldevron and L'Oréal.",
       challenge: "", audience: "", strategy: "",
       role: [
         "Executed recruitment marketing campaigns.",
