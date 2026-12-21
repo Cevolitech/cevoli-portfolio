@@ -60,7 +60,13 @@ img{max-width:100%;display:block}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--white);color:var(--black);padding:10px 16px;font-weight:600}
 .skip:focus{top:12px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Reduced motion ("calm mode"): visitors whose device asks for less motion (e.g. Windows "Animation effects" off)
+   keep the slow water background and quick fades, but lose everything that moves across the screen. */
+@media (prefers-reduced-motion:reduce){
+  .por,.shard,.menu li,.rays,.reveal>*,#panel.in,#panel.out,#wipe i,#intro *,#intro.out,.mi::before,.ml::after,.dots i,.ab li,.play::before,.vstage,.cs,#bgm,.pv.swap .pl,.pv.swap .pbody,.pj:hover .tw b{animation:none!important}
+  *,*::before,*::after{transition-duration:.12s!important;scroll-behavior:auto!important}
+  .on .mi{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -595,16 +601,22 @@ form.cf{background:var(--white);color:var(--black);padding:clamp(18px,3vw,32px);
 
 <!-- ============ BACKGROUND MUSIC WINDOW ============ -->
 <style>
-#bgm{position:fixed;z-index:25;left:calc(16px + var(--sal));bottom:calc(16px + var(--sab));width:262px;background:var(--black);box-shadow:0 0 0 2px var(--cyan),8px 8px 0 var(--pink);animation:bgmIn .45s var(--ease) both}
+#bgm{position:fixed;z-index:25;left:calc(16px + var(--sal));bottom:calc(16px + var(--sab));width:200px;background:var(--black);box-shadow:0 0 0 2px var(--cyan),8px 8px 0 var(--pink);animation:bgmIn .45s var(--ease) both}
 @keyframes bgmIn{from{opacity:0;transform:translateY(30px) skewX(-8deg)}}
 #bgm .bh{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;background:var(--white);color:var(--black)}
 #bgm .bh b{font:400 14px/1 var(--disp);letter-spacing:.12em;white-space:nowrap}
 #bgm .bh span{flex:1;font:italic 700 14px/1.1 var(--cond);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bgm .bh button{width:44px;height:36px;display:grid;place-items:center;background:var(--black);color:var(--white)}
 #bgm .bh button:hover{background:var(--red)}
-#bgmP{width:262px;height:200px;background:#000}
+#bgmP{width:200px;height:200px;background:#000}
+#bgm .bc{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#0b1440}
+#bgm .bc button{flex:none;width:36px;height:32px;display:grid;place-items:center;border:1.5px solid rgba(181,252,255,.5);color:var(--ice)}
+#bgm .bc button:hover,#bgm .bc button[aria-pressed=true]{background:var(--white);color:var(--black)}
+#bgm input[type=range]{flex:1;accent-color:var(--red);height:28px;min-width:0}
+.touch #bgm input[type=range]{display:none}
+.touch #bgm .bc::after{content:"Use your phone's volume buttons";font:italic 600 13px/1.2 var(--cond);color:var(--ice)}
 #bgmP iframe{width:100%;height:100%;border:0;display:block}
-#bgm a{display:block;padding:8px 10px;font:italic 700 14px/1 var(--cond);color:var(--ice);text-decoration:none}
+#bgm a{display:block;padding:6px 8px;font:italic 700 13px/1 var(--cond);color:var(--ice);text-decoration:none}
 #bgm a:hover{color:var(--white);text-decoration:underline}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .eq i{width:3px;background:var(--red);animation:eq .8s ease-in-out infinite alternate}
@@ -612,18 +624,18 @@ form.cf{background:var(--white);color:var(--black);padding:clamp(18px,3vw,32px);
 @keyframes eq{from{height:3px}to{height:14px}}
 body.classic #bgm{left:auto;right:calc(16px + var(--sar))}
 @media (max-width:820px),(max-aspect-ratio:4/5){
-  #bgm{left:auto;right:calc(12px + var(--sar));bottom:calc(10px + var(--sab));width:220px}
-  #bgmP{width:220px;height:200px}
-  body.bgm .menu{bottom:calc(300px + var(--sab))}
+  #bgm{left:auto;right:calc(12px + var(--sar));bottom:calc(10px + var(--sab))}
+  body.bgm .menu{bottom:calc(330px + var(--sab))}
   body.bgm .mi{font-size:clamp(26px,4.6vh,42px)}
   body.bgm .pv,body.bgm .hints{display:none}
-  body.bgm #pscroll{padding-bottom:calc(270px + var(--sab))}
+  body.bgm #pscroll{padding-bottom:calc(320px + var(--sab))}
 }
 @media (max-height:520px) and (orientation:landscape){#bgm{left:auto;right:calc(12px + var(--sar));bottom:calc(8px + var(--sab))}body.bgm .hints{display:none}}
 </style>
 <aside id="bgm" hidden aria-label="Background music">
   <div class="bh"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>NOW PLAYING</b><span id="bgmT"></span><button id="bgmX" aria-label="Stop music"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3"/></svg></button></div>
   <div id="bgmP"></div>
+  <div class="bc"><button id="bgmMute" aria-pressed="false" aria-label="Mute music"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="bgmMuteX" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" opacity="0"/></svg></button><label class="sr" for="bgmVol">Music volume</label><input id="bgmVol" type="range" min="0" max="100" step="5"></div>
   <a id="bgmL" href="#" target="_blank" rel="noopener">Not playing? Listen on YouTube ↗</a>
 </aside>
 

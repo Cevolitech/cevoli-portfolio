@@ -78,14 +78,19 @@ const Music = {
     if (/^https?:/.test(location.origin)) q.set('origin', location.origin);
     f.src = `https://www.youtube-nocookie.com/embed/${this.id}?${q}`;
     f.title = 'Background music player'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    const vol = () => { this.cmd('setVolume', [Math.max(0, Math.min(100, +(C.music.volume ?? 35)))]); if (this.paused) this.cmd('pauseVideo') };
+    const vol = () => { this.cmd('setVolume', [this.vol()]); if (this.muted) this.cmd('mute'); if (this.paused) this.cmd('pauseVideo') };
     f.addEventListener('load', () => { vol(); setTimeout(vol, 800); setTimeout(vol, 2000) });
     document.getElementById('bgmP').append(f); this.frame = f;
     document.getElementById('bgmT').textContent = C.music.title || '';
     document.getElementById('bgmL').href = `https://www.youtube.com/watch?v=${this.id}`;
+    document.getElementById('bgmVol').value = this.vol(); this.setMute(this.muted);
     box.hidden = false; document.body.classList.add('bgm');
     track('Music', { state: 'on' });
   },
+  vol() { const v = +(LS.get('mc-vol') ?? (C.music.volume ?? 35)); return Math.max(0, Math.min(100, isNaN(v) ? 35 : v)) },
+  muted: LS.get('mc-mute') === '1',
+  setVol(v) { LS.set('mc-vol', String(v)); this.cmd('setVolume', [v]); if (v > 0 && this.muted) this.setMute(false) },
+  setMute(m) { this.muted = m; LS.set('mc-mute', m ? '1' : '0'); this.cmd(m ? 'mute' : 'unMute'); const b = document.getElementById('bgmMute'); b.setAttribute('aria-pressed', m); b.setAttribute('aria-label', m ? 'Unmute music' : 'Mute music'); document.getElementById('bgmMuteX').setAttribute('opacity', m ? '1' : '0') },
   stop() { this.paused = false; if (!this.frame) return; this.frame.remove(); this.frame = null; document.getElementById('bgm').hidden = true; document.body.classList.remove('bgm') },
   duck(on) {
     if (!this.frame) return;
@@ -153,6 +158,8 @@ const Snd = {
 };
 $('#sndBtn').addEventListener('click', () => Snd.set(!Snd.on));
 $('#bgmX').addEventListener('click', () => Snd.set(false));
+$('#bgmVol').addEventListener('input', e => Music.setVol(+e.target.value));
+$('#bgmMute').addEventListener('click', () => Music.setMute(!Music.muted));
 // Browsers only allow audio after a user gesture: restore a remembered "on" at the first interaction.
 if (Snd.on) { $('#sndBtn').setAttribute('aria-pressed', 'true'); $('#sndWave').setAttribute('opacity', '1'); addEventListener('pointerdown', function f() { removeEventListener('pointerdown', f); if (Snd.on) { if (Snd.init()) Snd.ctx.resume?.(); Snd.bed() } }, { once: true }) }
 
@@ -191,8 +198,9 @@ const BG = (() => {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     if (now - last < (lite ? 50 : 33)) return; last = now;
-    const t = now / 1000;
-    tx += (mx - tx) * .05; ty += (my - ty) * .05; pulse *= .94;
+    const calm = RM.matches, sp = calm ? .45 : 1; // calm mode: same scene, slower, no cursor parallax
+    const t = now / 1000 * sp;
+    tx += ((calm ? 0 : mx) - tx) * .05; ty += ((calm ? 0 : my) - ty) * .05; pulse *= .94;
     x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = grad; x.fillRect(0, 0, W, H);
     caustics(t);
     x.globalCompositeOperation = 'screen'; x.imageSmoothingEnabled = true; x.globalAlpha = .5;
@@ -207,16 +215,16 @@ const BG = (() => {
     }
     // particles
     for (const p of parts) {
-      p.y -= p.s * (1 + p.z); p.x += Math.sin(t * .8 + p.p) * .25;
+      p.y -= p.s * (1 + p.z) * sp; p.x += Math.sin(t * .8 + p.p) * .25 * sp;
       if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W }
       x.globalAlpha = .25 + p.z * .5; x.fillStyle = p.z > .7 ? '#ffffff' : '#9ffcff';
       x.beginPath(); x.arc(p.x + tx * p.z * 26, p.y + ty * p.z * 16, p.r, 0, 6.283); x.fill();
     }
     x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
   }
-  function start() { if (running || document.hidden) return; running = true; if (RM.matches) { size(); frame(performance.now() + 1e5); cancelAnimationFrame(raf); running = false; return } raf = requestAnimationFrame(frame) }
+  function start() { if (running || document.hidden) return; running = true; raf = requestAnimationFrame(frame) }
   function stop() { running = false; cancelAnimationFrame(raf) }
-  addEventListener('resize', () => { size(); if (RM.matches) start() });
+  addEventListener('resize', size);
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; parallax() }, { passive: true });
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : !document.body.classList.contains('classic') && start());
   size();
