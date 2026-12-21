@@ -535,7 +535,7 @@ S.foundation = () => {
   const f = C.foundation, ev = (f.events || []).filter(vis);
   const nm = f.name.replace(/^The /, '');
   const links = [[f.donate, 'Donate'], [f.website, 'Visit nnmhf.org'], [f.instagram, 'Instagram'], [f.linkedin, 'LinkedIn']].filter(l => has(l[0]));
-  return head('foundation') + `<div class="fd reveal">
+  return head('foundation') + `<div class="fd reveal">${f.mark ? `<div class="fmark" aria-hidden="true" style="--mi:url('${esc(f.mark)}')"><i class="ga"></i><i class="gb"></i><img src="${esc(f.mark)}" alt=""></div>` : ''}
    <div class="fh"><div>${f.logo ? `<a class="flogo" href="${esc(f.website || '#foundation')}" target="_blank" rel="noopener"><img src="${esc(f.logo)}" alt="${esc(f.name)} logo" width="924" height="297"></a>` : ''}<h3 class="nm">THE <span>${esc(nm.toUpperCase())}</span></h3><p class="lead" style="margin-bottom:12px">${esc(f.role)} · since ${esc(f.founded)}</p>${C.results.filter(r => r.kind === 'nonprofit').map(r => `<p style="margin:0 0 16px"><span style="font:400 clamp(40px,5vw,64px)/1 var(--disp);color:var(--white);text-shadow:4px 4px 0 var(--pink)">${esc(fmt(r, r.value))}</span> <span style="font:italic 700 19px/1.2 var(--cond);color:var(--ice)">${esc(r.sub.replace(/^More than \$[\d,]+ in /, ''))}</span></p>`).join('')}<div class="prose"><p>${esc(f.mission)}</p><p>${esc(f.personal)}</p></div></div>
      <p class="quote">${esc(C.profile.mission)}</p></div>
    <div class="blk"><h3 class="k">INITIATIVES</h3><div class="ini">${f.initiatives.map(x => `<div><b>${esc(x.name)}</b><p>${esc(x.text)}</p>${x.link ? `<p style="margin-top:8px"><a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">Learn more ↗</a></p>` : ''}</div>`).join('')}</div></div>
@@ -737,7 +737,7 @@ function projectHTML(p) {
     ${sec('MY ROLE', has(p.role) ? `<ul class="list">${p.role.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '')}
     ${sec('EXECUTION', par(p.execution))}
     ${sec('TOOLS', has(p.tools) ? `<div class="chips">${p.tools.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : '')}
-    ${sec('GALLERY', has(p.gallery) ? `<div class="gal">${p.gallery.map(g => `<img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy">`).join('')}</div>` : '')}
+    ${sec('GALLERY', has(p.gallery) ? `<div class="gal">${p.gallery.map(g => `<a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy"></a>`).join('')}</div>` : '')}
     ${sec('VIDEO', vids.length ? `<div class="vg">${vids.map(vTile).join('')}</div>` : '')}
     ${sec('LINKS', has(p.links) ? `<div class="btns">${p.links.map(l => `<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : '')}
     ${sec('DOWNLOADS', has(p.downloads) ? `<div class="btns">${p.downloads.map(l => `<a class="btn ghost" href="${esc(l.url)}" download>${esc(l.label)} ↓</a>`).join('')}</div>` : '')}
