@@ -4,6 +4,7 @@ Everything on the site comes from **`content.js`**. Edit it in any text editor (
 After saving, refresh the page. If the site goes blank, you most likely removed a comma or quote — undo your last change.
 
 Golden rules
+- After editing `content.js` or `app.js`, bump the number in `index.html` (`content.js?v=3` → `?v=4`) so visitors' browsers load the new version immediately instead of a cached copy.
 - Text goes inside quotes: `title: "My title",`
 - Every entry in a list ends with a comma.
 - Empty fields (`""` or `[]`) are hidden automatically. Nothing broken or empty is ever shown.
