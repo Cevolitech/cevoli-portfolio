@@ -437,7 +437,7 @@ const vThumb = (v, i) => {
 };
 const ARS = { '16:9': '16/9', '9:16': '9/16', '1:1': '1/1', '4:5': '4/5' };
 const vTile = (v, i) => `<a class="vt" href="#video-${v.id}" data-c="${(v.category || []).join(' ')}">
-  <div class="vth" style="aspect-ratio:${ARS[v.aspect] || '16/9'}">${vThumb(v, i)}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span><span class="ar">${esc(v.aspect || '16:9')}</span></div>
+  <div class="vth" style="aspect-ratio:${v.aspect === '9:16' ? '4/5' : (ARS[v.aspect] || '16/9')}">${vThumb(v, i)}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span><span class="ar">${esc(v.aspect || '16:9')}</span></div>
   <h3>${draftTag(v)}${esc(v.title)}</h3><div class="o">${[v.client, v.date].filter(Boolean).map(esc).join(' · ')}</div></a>`;
 S.videos = () => {
   const vs = videos();
@@ -765,7 +765,7 @@ function embedFor(v) {
     case 'youtube': { const id = ytId(v.url); return id && ifr(`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1&enablejsapi=1&cc_load_policy=1`) }
     case 'vimeo': { const id = vimeoId(v.url); return id && ifr(`https://player.vimeo.com/video/${id}?dnt=1&title=0&byline=0`) }
     case 'tiktok': { const id = ttId(v.url); return id && ifr(`https://www.tiktok.com/player/v1/${id}?music_info=1&description=0`) }
-    case 'instagram': { const c = igCode(v.url); return c && ifr(`https://www.instagram.com/reel/${c}/embed/`) }
+    case 'instagram': { const c = igCode(v.url); return c && ifr(`https://www.instagram.com/p/${c}/embed/`) }
     case 'file': return `<video controls playsinline preload="metadata" ${v.thumbnail ? `poster="${esc(v.thumbnail)}"` : ''}><source src="${esc(v.url)}" type="${/\.webm($|\?)/i.test(v.url) ? 'video/webm' : 'video/mp4'}">${v.captions ? `<track kind="captions" src="${esc(v.captions)}" srclang="en" label="English" default>` : ''}</video>`;
   }
   return '';
@@ -774,7 +774,8 @@ function sizeVbox() {
   const box = $('.vbox', mbody); if (!box) return;
   const [w, h] = (box.dataset.ar || '16:9').split(':').map(Number);
   const maxW = Math.min(innerWidth - 32, 1100), maxH = innerHeight * (innerWidth < 700 ? .66 : .72);
-  let W = maxW, H = W * h / w; if (H > maxH) { H = maxH; W = H * w / h }
+  const extra = +(box.dataset.extra || 0); // Instagram's embed adds a header and footer around the video
+  let W = maxW, H = W * h / w + extra; if (H > maxH) { H = maxH; W = (H - extra) * w / h }
   box.style.width = W + 'px'; box.style.height = H + 'px';
 }
 addEventListener('resize', sizeVbox);
@@ -784,7 +785,7 @@ function videoHTML(v) {
   const rel = vs.filter(x => x !== v && (x.category || []).some(c => (v.category || []).includes(c))).slice(0, 3);
   const m = v.metrics || {};
   const rows = [['Client', v.client], ['Date', v.date], ['My role', v.contribution], ['Views', m.views], ['Engagement', m.engagement], ['Results', m.results], ['Format', v.aspect]].filter(r => has(r[1]));
-  return `<div class="vp"><div class="vstage"><div class="vbox" data-ar="${esc(v.aspect || '16:9')}">${emb || ''}
+  return `<div class="vp"><div class="vstage"><div class="vbox" data-ar="${esc(v.aspect || '16:9')}" data-extra="${v.platform === 'instagram' ? 150 : 0}">${emb || ''}
     ${!emb ? `<div class="vfall"><div><p style="font:400 28px/1 var(--disp);margin:0 0 14px">WATCH ON ${esc((PLATFORM[v.platform] || 'the web').toUpperCase())}</p><a class="btn red" href="${esc(v.url)}" target="_blank" rel="noopener">Open video ↗</a></div></div>` : ''}</div></div>
     <div class="vmeta"><div><h2 id="mtitle" tabindex="-1">${draftTag(v)}${esc(v.title)}</h2>${has(v.description) ? `<p>${esc(v.description)}</p>` : ''}
       ${ext ? `<p style="font-size:14px;color:var(--ice)">Not playing? Some platforms limit embedding. <a href="${esc(v.url)}" target="_blank" rel="noopener">Watch on ${esc(PLATFORM[v.platform])} ↗</a></p>` : ''}</div>
