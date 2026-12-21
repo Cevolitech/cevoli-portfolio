@@ -126,7 +126,7 @@ Don't add attendance or money totals unless you can verify them.
 
 ## Background music
 
-Set `music.youtube` to any YouTube link (currently set). It starts only when a visitor presses the speaker button, plays in a small visible "Now playing" window (YouTube requires its player to stay visible), loops, pauses while a portfolio video plays, and stops with the × button. Add `music.title` to show the song name; change `music.volume` (0–100).
+Set `music.youtube` to any YouTube link (currently set). It starts only when a visitor presses the speaker button, plays in a small visible "Now playing" window (YouTube requires its player to stay visible), loops, pauses while a portfolio video plays, and stops with the × button. Visitors can drag the window anywhere by its header (or focus the grip and use arrow keys); double-click the header to put it back. Add `music.title` to show the song name; change `music.volume` (0–100).
 If the uploader has disabled embedding, the window shows YouTube's error and a "Listen on YouTube" link.
 Rights: embedding through YouTube's player is allowed by YouTube's terms, but for a commercial track the safest choice for a professional site is music you own or have licensed (e.g. YouTube Audio Library, Epidemic Sound, Artlist). To switch back to the built-in original ambience, set `youtube: ""`.
 
