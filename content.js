@@ -130,7 +130,7 @@ window.SITE_CONTENT = {
       "Most recently, as temporary Marketing Director for a New Jersey law firm, I ran its content program across the website, blog and social channels. Within 90 days, organic impressions were up 2,300% and social engagement up 17,000%. Before that I led social strategy for INDASA USA, grew audiences for Hunt Scanlon Media and ran recruitment campaigns for national employers at Kelly OCG.",
       "My background in finance and operations shapes how I market. I've managed budgets, forecasts and a $6 million operating account, so I think about campaigns the way a business owner does: what does it cost, what does it return and what do we do next.",
     ],
-    mission: "Since 2020 I've led The Nicholas Negron Mental Health Foundation, which I founded to raise mental health awareness, bring people together and support students through scholarships. It's the work that keeps me honest about why communication matters: the right message, delivered well, can reach someone who needs it.",
+    mission: "Since 2020 I've led The Nicholas Negron Mental Health Foundation, which I founded to help end the stigma around mental illness — through awareness campaigns, community events and scholarships. It's the work that keeps me honest about why communication matters: the right message, delivered well, can reach someone who needs it.",
     expertise: [
       "Multi-platform content campaigns",
       "Organic social media growth",
@@ -431,7 +431,7 @@ window.SITE_CONTENT = {
       challenge: "", audience: "", strategy: "",
       role: ["Manage mental health awareness campaigns.", "Develop social media content."],
       execution: "", tools: [], results: [],
-      gallery: [], videos: [], links: [], downloads: [],
+      gallery: [], videos: [], links: [{ label: "Foundation on Instagram", url: "https://www.instagram.com/nnmhfoundation/" }, { label: "nnmhf.org", url: "https://www.nnmhf.org/" }], downloads: [],
     },
     {
       id: "foundation-fundraising-events",
@@ -441,11 +441,11 @@ window.SITE_CONTENT = {
       categories: ["nonprofit", "strategy"],
       date: "2020 – Present",
       thumbWord: "TOGETHER",
-      overview: "Promotion and coordination for the foundation's community events and fundraising activities, from trivia nights to community walks.",
+      overview: "Promotion and coordination for the foundation's community events and fundraising, including the annual Skirmish for a Smile paintball fundraiser, the foundation's team at the AFSP Out of the Darkness Walk and trivia nights.",
       challenge: "", audience: "", strategy: "",
       role: ["Coordinate fundraising and community outreach.", "Organize and promote community events."],
       execution: "", tools: [], results: [],
-      gallery: [], videos: [], links: [], downloads: [],
+      gallery: [], videos: [], links: [{ label: "Foundation events", url: "https://www.nnmhf.org/events" }], downloads: [],
     },
     {
       id: "scholarship-awareness",
@@ -459,7 +459,7 @@ window.SITE_CONTENT = {
       challenge: "", audience: "", strategy: "",
       role: ["Promote scholarship opportunities."],
       execution: "", tools: [], results: [],
-      gallery: [], videos: [], links: [], downloads: [],
+      gallery: [], videos: [], links: [{ label: "Scholarship details", url: "https://www.nnmhf.org/scholarship" }], downloads: [],
     },
     {
       id: "short-form-video",
@@ -666,21 +666,29 @@ window.SITE_CONTENT = {
     name: "The Nicholas Negron Mental Health Foundation",
     founded: "2020",
     role: "Founder & Social Media Manager",
-    mission: "The foundation raises awareness of mental health, brings people together around it and helps students through scholarship opportunities.",
+    logo: "assets/nnmhf-logo.webp",
+    mission: "The foundation is dedicated to ending the stigma around mental illness — through awareness, community events, mental health education and scholarships.",
     personal: "I started the foundation in May 2020 and have run its digital presence ever since — the campaigns, the events, the fundraising and the conversations that happen around them.",
+    // From nnmhf.org. Edit freely; "link" is optional.
     initiatives: [
-      { name: "Awareness campaigns", text: "Social campaigns that keep mental health part of the everyday conversation." },
+      { name: "Skirmish for a Smile", text: "Annual mental health paintball fundraiser held every August, with all proceeds going to mental health research and programs.", link: "https://www.nnmhf.org/events" },
+      { name: "Out of the Darkness Walk", text: "A foundation team walking in the AFSP Out of the Darkness Walk in Bergen County, NJ." },
+      { name: "Break the Stigma games", text: "Sponsored Waldwick high school basketball games during Mental Health Awareness Week." },
+      { name: "Mental Health First Aid", text: "Eight-hour certification course that teaches people how to help someone in a mental health crisis." },
+      { name: "Campus & school partners", text: "Fundraisers and awareness events with Johnson & Wales, High Point University and local elementary schools." },
+      { name: "Scholarships", text: "Scholarship opportunities for students in the community.", link: "https://www.nnmhf.org/scholarship" },
       { name: "Trivia nights", text: "Community fundraisers that are as much about connection as about the cause." },
-      { name: "Community walks", text: "Events that bring supporters together in person." },
-      { name: "Scholarships", text: "Scholarship opportunities promoted to students in the community." },
+      { name: "Community lawn signs", text: "Positive mental health messages placed around the community." },
     ],
     // Add event recaps here. Each can have photos and video ids.
     // { status: "published", title: "Community Walk 2026", date: "May 2026",
     //   text: "…", photos: [{ src: "media/foundation/walk-1.jpg", alt: "…" }], videos: [] }
     events: [],
     future: "",
-    website: "",   // foundation website, if any
-    donate: "",    // donation page URL, if any
-    instagram: "", // foundation social link, if any
+    website: "https://www.nnmhf.org/",
+    donate: "https://www.nnmhf.org/support-us",
+    instagram: "https://www.instagram.com/nnmhfoundation/",
+    linkedin: "https://www.linkedin.com/company/the-nicholas-negron-mental-health-foundation/",
+    email: "contact@nnmhf.org",
   },
 };
