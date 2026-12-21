@@ -1,0 +1,4 @@
+portrait.webp / portrait.png — stylized ink illustration made from Michael Cevoli's own photo for this site.
+og-image.jpg, favicon.svg, MC monogram, media/videos/mc-ident.mp4 — original graphics made for this site.
+Fonts (fonts/): Anton, Barlow Condensed, Inter — SIL Open Font License 1.1, via Fontsource.
+Sound effects and ambience are synthesized live in the browser (app.js) — no audio files, nothing licensed.
