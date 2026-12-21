@@ -26,7 +26,7 @@
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/portrait.webp" as="image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Michael Cevoli","jobTitle":"Digital Marketing & Creative Strategist","email":"mailto:michael@cevoli.net","url":"https://cevoli.net/","image":"https://cevoli.net/assets/portrait.png","address":{"@type":"PostalAddress","addressRegion":"NJ","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Fairfield University"},"knowsAbout":["Digital marketing","Content marketing","Social media marketing","SEO","Email marketing","Marketing analytics","Recruitment marketing"],"founder":{"@type":"NGO","name":"The Nicholas Negron Mental Health Foundation"}}
+{"@context":"https://schema.org","@type":"Person","name":"Michael Cevoli","jobTitle":"Digital Marketing & Creative Strategist","email":"mailto:michael@cevoli.net","url":"https://cevoli.net/","image":"https://cevoli.net/assets/portrait.png","address":{"@type":"PostalAddress","addressRegion":"NJ","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Fairfield University"},"sameAs":["https://www.linkedin.com/in/michaelcevoli573/"],"knowsAbout":["Digital marketing","Content marketing","Social media marketing","SEO","Email marketing","Marketing analytics","Recruitment marketing"],"founder":{"@type":"NGO","name":"The Nicholas Negron Mental Health Foundation"}}
 </script>
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -485,6 +485,14 @@ body.sec #stage{pointer-events:none;opacity:0;transition:opacity .25s .3s}
 .fin .rv{color:var(--black);text-shadow:6px 6px 0 var(--cyan)}
 .fin .rl{color:var(--royal)}.fin .rsub,.fin .rc{color:#1b2552}.fin .rorg{color:var(--red)}
 .fin .warn{border-left:5px solid var(--red);padding:10px 14px;background:#f1f4ff;font:600 16px/1.35 var(--cond)}
+.npf{background:linear-gradient(120deg,rgba(255,61,165,.28),rgba(0,13,66,.7) 60%)}
+.npf .rv{text-shadow:6px 6px 0 var(--pink)}
+.yrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;max-width:1240px}
+.yrs div{padding:14px 16px;background:rgba(0,13,66,.6);border-top:4px solid var(--cyan)}
+.yrs b{display:block;font:400 clamp(40px,5vw,60px)/1 var(--disp);color:var(--white)}
+.yrs span{font:600 16px/1.25 var(--cond);color:var(--ice)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;max-width:1240px}
+.tools h4{font:400 15px/1 var(--disp);letter-spacing:.12em;color:var(--cyan);margin:0 0 8px}
 .band{font:400 15px/1 var(--disp);letter-spacing:.16em;margin:10px 0 -10px;color:var(--white)}
 @media(max-width:760px){.rm{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -681,8 +689,8 @@ form.cf{background:var(--white);color:var(--black);padding:clamp(18px,3vw,32px);
   </div>
 </noscript>
 
-<script src="content.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="content.js?v=6"></script>
+<script src="app.js?v=6"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

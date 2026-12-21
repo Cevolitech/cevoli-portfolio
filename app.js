@@ -441,7 +441,7 @@ const vTile = (v, i) => `<a class="vt" href="#video-${v.id}" data-c="${(v.catego
   <h3>${draftTag(v)}${esc(v.title)}</h3><div class="o">${[v.client, v.date].filter(Boolean).map(esc).join(' · ')}</div></a>`;
 S.videos = () => {
   const vs = videos();
-  if (!vs.length) return head('videos') + `<div class="empty reveal"><h3>REEL IN THE EDIT BAY</h3><p>New video work is being cut for this gallery. In the meantime, the campaigns behind it are in the portfolio — or ask me for samples directly.</p><div class="btns"><a class="btn red" href="#portfolio">See the portfolio →</a><a class="btn ghost" href="#contact">Ask for samples</a></div></div>`;
+  if (!vs.length) return head('videos') + `<div class="empty reveal"><h3>REEL IN THE EDIT BAY</h3><p>I've been editing video for seven years. New work is being cut for this gallery — in the meantime, the campaigns behind it are in the portfolio, or ask me for samples directly.</p><div class="btns"><a class="btn red" href="#portfolio">See the portfolio →</a><a class="btn ghost" href="#contact">Ask for samples</a></div></div>`;
   const reel = C.showreel.videoId && vs.find(v => v.id === C.showreel.videoId);
   const feat = vs.filter(v => v.featured && v !== reel);
   const used = new Set(vs.flatMap(v => v.category || []));
@@ -462,6 +462,8 @@ function bindVideos(root) {
 S.skills = () => head('skills', 'Choose a discipline to see its abilities — and where each was put to work.') + `<div class="sk reveal">
   <div class="skl" role="tablist" aria-label="Skill categories" aria-orientation="vertical">${C.skills.map((s, i) => `<button class="st" role="tab" id="st-${s.id}" aria-controls="sp" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="gl" aria-hidden="true">${esc(s.glyph)}</span><b>${esc(s.name)}</b></button>`).join('')}</div>
   <div class="skp" id="sp" role="tabpanel" aria-labelledby="st-${C.skills[0].id}"></div></div>
+  ${has(C.experienceYears) ? `<div class="blk reveal" style="margin-top:40px"><h3 class="k">BY THE YEARS</h3><div class="yrs">${C.experienceYears.map(y => `<div><b>${esc(y.value)}</b><span>${esc(y.label)}</span></div>`).join('')}</div></div>` : ''}
+  ${has(C.tools) ? `<div class="blk reveal"><h3 class="k">TOOLS &amp; PLATFORMS</h3><div class="tools">${C.tools.map(t => `<div><h4>${esc(t.group.toUpperCase())}</h4><div class="chips">${t.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}</div></div>` : ''}
   <div class="blk reveal" style="margin-top:40px"><h3 class="k">CERTIFICATIONS</h3><div class="certs">${C.certifications.map(c => `<div class="cert"><b>${esc(c.name)}</b>${c.issuer ? `<span>${esc(c.issuer)}</span>` : ''}</div>`).join('')}</div></div>`;
 function skillPanel(i) {
   const s = C.skills[i], sp = $('#sp');
@@ -499,8 +501,8 @@ const dotsFor = m => {
   return h;
 };
 S.results = () => {
-  const mk = C.results.filter(r => r.kind === 'marketing'), fin = C.results.filter(r => r.kind === 'financial');
-  const card = (r, f) => `<article class="rm${f ? ' fin' : ''}">
+  const mk = C.results.filter(r => r.kind === 'marketing'), np = C.results.filter(r => r.kind === 'nonprofit'), fin = C.results.filter(r => r.kind === 'financial');
+  const card = (r, f) => `<article class="rm${f ? ' fin' : r.kind === 'nonprofit' ? ' npf' : ''}">
     <div><div class="rorg">${esc(r.org)}</div><div class="rv" aria-hidden="true"><span data-count="${r.value}" data-pre="${esc(r.prefix)}" data-suf="${esc(r.suffix)}">${esc(fmt(r, r.value))}</span></div>
       <h3 class="rl"><span class="sr">${esc(fmt(r, r.value))} </span>${esc(r.label.toUpperCase())}</h3><div class="rsub">${esc(r.sub)}</div></div>
     <div>${f ? `<p class="warn">Financial responsibility — not advertising spend, revenue generated or a marketing budget.</p>` : ''}
@@ -509,6 +511,7 @@ S.results = () => {
       ${r.project && vis(C.projects.find(p => p.id === r.project)) ? `<p style="margin:14px 0 0"><a class="plink" href="#project-${r.project}">Read the case study →</a></p>` : ''}
     </div></article>`;
   return head('results') + `<div class="rs reveal"><p class="band">MARKETING PERFORMANCE</p>${mk.map(r => card(r)).join('')}
+    ${np.length ? `<p class="band" style="margin-top:20px">NONPROFIT IMPACT</p>${np.map(r => card(r)).join('')}` : ''}
     ${fin.length ? `<p class="band" style="margin-top:20px">FINANCIAL &amp; OPERATIONAL RESPONSIBILITY</p>${fin.map(r => card(r, true)).join('')}` : ''}</div>`;
 };
 function countUp(el) {
@@ -533,7 +536,7 @@ S.foundation = () => {
   const nm = f.name.replace(/^The /, '');
   const links = [[f.donate, 'Donate'], [f.website, 'Visit nnmhf.org'], [f.instagram, 'Instagram'], [f.linkedin, 'LinkedIn']].filter(l => has(l[0]));
   return head('foundation') + `<div class="fd reveal">
-   <div class="fh"><div>${f.logo ? `<a class="flogo" href="${esc(f.website || '#foundation')}" target="_blank" rel="noopener"><img src="${esc(f.logo)}" alt="${esc(f.name)} logo" width="924" height="297"></a>` : ''}<h3 class="nm">THE <span>${esc(nm.toUpperCase())}</span></h3><p class="lead" style="margin-bottom:12px">${esc(f.role)} · since ${esc(f.founded)}</p><div class="prose"><p>${esc(f.mission)}</p><p>${esc(f.personal)}</p></div></div>
+   <div class="fh"><div>${f.logo ? `<a class="flogo" href="${esc(f.website || '#foundation')}" target="_blank" rel="noopener"><img src="${esc(f.logo)}" alt="${esc(f.name)} logo" width="924" height="297"></a>` : ''}<h3 class="nm">THE <span>${esc(nm.toUpperCase())}</span></h3><p class="lead" style="margin-bottom:12px">${esc(f.role)} · since ${esc(f.founded)}</p>${C.results.filter(r => r.kind === 'nonprofit').map(r => `<p style="margin:0 0 16px"><span style="font:400 clamp(40px,5vw,64px)/1 var(--disp);color:var(--white);text-shadow:4px 4px 0 var(--pink)">${esc(fmt(r, r.value))}</span> <span style="font:italic 700 19px/1.2 var(--cond);color:var(--ice)">${esc(r.sub.replace(/^More than \$[\d,]+ in /, ''))}</span></p>`).join('')}<div class="prose"><p>${esc(f.mission)}</p><p>${esc(f.personal)}</p></div></div>
      <p class="quote">${esc(C.profile.mission)}</p></div>
    <div class="blk"><h3 class="k">INITIATIVES</h3><div class="ini">${f.initiatives.map(x => `<div><b>${esc(x.name)}</b><p>${esc(x.text)}</p>${x.link ? `<p style="margin-top:8px"><a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">Learn more ↗</a></p>` : ''}</div>`).join('')}</div></div>
    ${ev.length ? `<div class="blk"><h3 class="k">EVENT RECAPS</h3>${ev.map(e => `<article class="blk"><h4 style="font:400 26px/1 var(--disp);margin:0 0 6px">${draftTag(e)}${esc(e.title)}</h4><div class="o" style="color:var(--ice);margin-bottom:8px">${esc(e.date || '')}</div>${e.text ? `<p>${esc(e.text)}</p>` : ''}${has(e.photos) ? `<div class="gal">${e.photos.map(ph => `<img src="${esc(ph.src)}" alt="${esc(ph.alt || '')}" loading="lazy">`).join('')}</div>` : ''}${has(e.videos) ? `<div class="vg" style="margin-top:12px">${e.videos.map(id => C.videos.find(v => v.id === id)).filter(vis).map(vTile).join('')}</div>` : ''}</article>`).join('')}</div>` : ''}
@@ -546,11 +549,12 @@ S.foundation = () => {
 const resumeHTML = () => `<article class="paper" id="paper" aria-label="Résumé">
   <h3>${esc(P.name.toUpperCase())}</h3><p class="t">${esc(P.title)}</p>
   <p class="c"><span>${esc(P.locationLong)}</span><a href="mailto:${esc(P.email)}">${esc(P.email)}</a>${P.linkedin ? `<a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}</p>
-  <h4>KEY ACCOMPLISHMENTS</h4><ul>${C.results.map(r => `<li><b>${esc(fmt(r, r.value))}</b> ${esc(r.label.toLowerCase())} — ${esc(r.kind === 'financial' ? r.org + ' (financial responsibility)' : r.sub.toLowerCase() === 'indasa usa' ? r.org : r.org + ', ' + r.sub.toLowerCase())}</li>`).join('')}</ul>
+  <h4>KEY ACCOMPLISHMENTS</h4><ul>${C.results.map(r => `<li><b>${esc(r.label)}:</b> ${esc(r.kind === 'financial' ? 'Managed a ' + fmt(r, r.value) + ' operating account (financial responsibility)' : r.sub)} — ${esc(r.org)}</li>`).join('')}</ul>
   <h4>EXPERIENCE</h4>${C.experience.map(e => `<div class="job"><div class="jh"><b>${esc(e.company)}</b><span>${esc(e.dates)}${e.location ? ' · ' + esc(e.location) : ''}</span></div><div class="jr">${esc(e.role)}</div><ul>${[...e.highlights, ...e.duties].map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>`).join('')}
   <h4>EDUCATION</h4>${C.profile.education.map(e => `<p style="margin:0"><b>${esc(e.school)}</b> — ${esc(e.degree)}${e.detail ? ', ' + esc(e.detail) : ''}</p>`).join('')}
   <h4>CERTIFICATIONS</h4><ul>${C.certifications.map(c => `<li>${esc(c.name)}</li>`).join('')}</ul>
   <h4>SKILLS</h4><div class="sk2">${C.skills.map(s => `<b>${esc(s.name)}</b><span>${s.items.map(esc).join(', ')}</span>`).join('')}</div>
+  ${has(C.tools) ? `<h4>TOOLS &amp; PLATFORMS</h4><div class="sk2">${C.tools.map(t => `<b>${esc(t.group)}</b><span>${t.items.map(esc).join(', ')}</span>`).join('')}</div>` : ''}
 </article>`;
 S.resume = () => {
   const r = C.resume;
@@ -816,12 +820,13 @@ function renderClassic() {
       <h1>${esc(P.name.toUpperCase())}</h1><p class="t">${esc(P.title)}</p><p class="g">${esc(P.tagline)} · ${esc(P.location)}</p>
       <div class="btns"><a class="btn red" href="#resume" data-track="Resume Shortcut">Résumé</a><a class="btn" href="mailto:${esc(P.email)}">${esc(P.email)}</a>${P.linkedin ? `<a class="btn ghost" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}</div></div>
       <img src="${esc(P.portrait)}" alt="${esc(P.portraitAlt)}" width="792" height="805"></div></section>
-    <section class="cs2" id="c-results"><h2>KEY RESULTS</h2><div class="kpis">${C.results.map(r => `<div class="kpi${r.kind === 'financial' ? ' fin' : ''}"><b>${esc(fmt(r, r.value))}</b><span>${esc(r.label)}</span><small>${esc(r.kind === 'financial' ? 'Financial responsibility at ' + r.org + ' — not ad spend or revenue' : r.org + ' · ' + r.sub)}</small></div>`).join('')}</div></section>
+    <section class="cs2" id="c-results"><h2>KEY RESULTS</h2><div class="kpis">${C.results.map(r => `<div class="kpi${r.kind === 'financial' ? ' fin' : ''}"><b>${esc(fmt(r, r.value))}</b><span>${esc(r.label)}</span><small>${esc(r.kind === 'financial' ? 'Financial responsibility at ' + r.org + ' — not ad spend or revenue' : r.sub + ' · ' + r.org)}</small></div>`).join('')}</div></section>
     <section class="cs2" id="c-profile"><h2>PROFILE</h2><p class="lead">${esc(C.profile.headline)}</p><div class="prose">${C.profile.bio.map(t => `<p>${esc(t)}</p>`).join('')}</div></section>
     <section class="cs2" id="c-portfolio"><h2>FEATURED WORK</h2><div class="grid">${ps.map((p, i) => `<a class="pj" href="#project-${p.id}"><div class="th2">${thumb(p.thumbWord || p.title, i, p.thumbnail, p.thumbnailAlt)}</div><div class="inf"><h3>${draftTag(p)}${conceptTag(p)}${esc(p.title)}</h3><div class="o">${esc(p.org)}${p.date ? ' · ' + esc(p.date) : ''}</div></div></a>`).join('')}</div></section>
     <section class="cs2" id="c-experience"><h2>EXPERIENCE</h2>${C.experience.map(e => `<div class="cjob"><h3>${esc(e.company)}</h3><div class="r">${esc(e.role)}</div><div class="d">${esc(e.dates)}${e.location ? ' · ' + esc(e.location) : ''} · ${esc(e.industry)}</div><ul>${e.highlights.map(h => `<li class="hl">${esc(h)}</li>`).join('')}${e.duties.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>`).join('')}</section>
     ${vs.length ? `<section class="cs2" id="c-videos"><h2>VIDEO</h2><div class="vg">${vs.map(vTile).join('')}</div></section>` : `<div id="c-videos"></div>`}
     <section class="cs2" id="c-skills"><h2>SKILLS</h2><div class="cols">${C.skills.map(s => `<div><h3 class="k">${esc(s.name.toUpperCase())}</h3><ul class="list">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+      ${has(C.tools) ? `<h3 class="k" style="margin-top:28px">TOOLS &amp; PLATFORMS</h3><div class="tools">${C.tools.map(t => `<div><h4>${esc(t.group.toUpperCase())}</h4><div class="chips">${t.items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>`).join('')}</div>` : ''}
       <h3 class="k" style="margin-top:28px">CERTIFICATIONS</h3><div class="certs">${C.certifications.map(c => `<div class="cert"><b>${esc(c.name)}</b>${c.issuer ? `<span>${esc(c.issuer)}</span>` : ''}</div>`).join('')}</div></section>
     <section class="cs2" id="c-foundation"><h2>FOUNDATION</h2>${C.foundation.logo ? `<a class="flogo" href="${esc(C.foundation.website || '#')}" target="_blank" rel="noopener"><img src="${esc(C.foundation.logo)}" alt="${esc(C.foundation.name)} logo" width="924" height="297"></a>` : ''}<p class="lead">${esc(C.foundation.name)}</p><div class="prose"><p>${esc(C.foundation.role)} · since ${esc(C.foundation.founded)}. ${esc(C.foundation.mission)}</p></div>${C.foundation.website ? `<a class="btn ghost" href="${esc(C.foundation.website)}" target="_blank" rel="noopener">Visit nnmhf.org ↗</a>` : ''}</section>
     <section class="cs2" id="c-resume"><h2>RÉSUMÉ</h2><div class="rbar">${C.resume.pdf ? `<a class="btn red" href="${esc(C.resume.pdf)}" download data-track="Resume Download">Download PDF</a><a class="btn ghost" href="${esc(C.resume.pdf)}" target="_blank" rel="noopener">Open in new tab ↗</a>` : `<button class="btn red" id="printCv2">Save as PDF</button>`}</div>${resumeHTML()}</section>

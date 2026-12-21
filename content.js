@@ -31,7 +31,7 @@ window.SITE_CONTENT = {
     email: "michael@cevoli.net",
     // Paste your full LinkedIn URL here, e.g. "https://www.linkedin.com/in/your-handle/".
     // While empty, LinkedIn links stay hidden.
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/michaelcevoli573/",
     portrait: "assets/portrait.webp",
     portraitAlt: "Illustrated portrait of Michael Cevoli in a blue and cyan ink style",
   },
@@ -127,10 +127,10 @@ window.SITE_CONTENT = {
     headline: "I build marketing that people notice — and numbers that prove it worked.",
     bio: [
       "I'm Michael Cevoli, a New Jersey-based marketer who works where creative instinct meets measurable performance. My career has taken me through legal services, manufacturing, media, recruitment marketing, business operations and nonprofit leadership — and in every one of those rooms, my job has come down to the same thing: getting the right message in front of the right people, then reading the results honestly.",
-      "Most recently, as temporary Marketing Director for a New Jersey law firm, I ran its content program across the website, blog and social channels. Within 90 days, organic impressions were up 2,300% and social engagement up 17,000%. Before that I led social strategy for INDASA USA, grew audiences for Hunt Scanlon Media and ran recruitment campaigns for national employers at Kelly OCG.",
-      "My background in finance and operations shapes how I market. I've managed budgets, forecasts and a $6 million operating account, so I think about campaigns the way a business owner does: what does it cost, what does it return and what do we do next.",
+      "Most recently, as temporary Marketing Director for a New Jersey law firm, I ran its content program across the website, blog and social channels. Within 90 days, organic impressions were up more than 2,300% and social engagement up more than 17,000%. Before that I led social strategy for INDASA USA, grew audiences for Hunt Scanlon Media and ran recruitment campaigns for national employers at Kelly OCG.",
+      "I studied marketing and finance at Fairfield University, and that pairing still shapes how I work. I've managed billing, budgets, forecasts and a $6 million operating account, so I think about campaigns the way a business owner does: what does it cost, what does it return and what do we do next. On the hands-on side, I've been editing video for seven years and have run social channels, paid social and events for about five.",
     ],
-    mission: "Since 2020 I've led The Nicholas Negron Mental Health Foundation, which I founded to help end the stigma around mental illness — through awareness campaigns, community events and scholarships. It's the work that keeps me honest about why communication matters: the right message, delivered well, can reach someone who needs it.",
+    mission: "Since 2019 I've led The Nicholas Negron Mental Health Foundation, which I founded to help end the stigma around mental illness — through awareness campaigns, community events and scholarships. We've raised more than $40,000 so far. It's the work that keeps me honest about why communication matters: the right message, delivered well, can reach someone who needs it.",
     expertise: [
       "Multi-platform content campaigns",
       "Organic social media growth",
@@ -140,6 +140,9 @@ window.SITE_CONTENT = {
       "Performance reporting and analysis",
       "Budgeting, forecasting and financial reporting",
       "Nonprofit leadership and community outreach",
+      "Paid social and A/B testing",
+      "Event marketing, hosting and planning",
+      "Video editing and print production",
     ],
     interests: [
       "Short-form video and storytelling",
@@ -148,12 +151,12 @@ window.SITE_CONTENT = {
       "Mental health awareness",
     ],
     education: [
-      { school: "Fairfield University", degree: "Bachelor of Science", detail: "" },
+      { school: "Fairfield University", degree: "Bachelor's degree, Marketing & Finance", detail: "2016 – 2020" },
     ],
     leadership: [
-      "Founder, The Nicholas Negron Mental Health Foundation (2020 – present)",
-      "Marketing Director, Sarno da Costa D'Aniello Maceri Webb LLC (2026)",
-      "Director of Finance & Marketing, Hunt Scanlon Media (2025)",
+      "Founder / Treasurer / Social Media Manager, The Nicholas Negron Mental Health Foundation (2019 – present)",
+      "Marketing Director (Temporary), Sarno da Costa D'Aniello Maceri Webb LLC (2026)",
+      "Director of Finance & Marketing (Consultant), Hunt Scanlon Media (2025)",
     ],
   },
 
@@ -165,13 +168,13 @@ window.SITE_CONTENT = {
       id: "sarno",
       company: "Sarno da Costa D'Aniello Maceri Webb LLC",
       short: "Sarno da Costa",
-      role: "Marketing Director — Temporary",
+      role: "Marketing Director (Temporary)",
       dates: "January 2026 – May 2026",
       location: "Roseland, NJ",
       industry: "Legal services",
       highlights: [
-        "Increased organic impressions by 2,300% within 90 days.",
-        "Increased social media engagement by 17,000% within 90 days.",
+        "Increased organic impressions by more than 2,300% within 90 days.",
+        "Increased social media engagement by more than 17,000% within 90 days.",
       ],
       duties: [
         "Developed multi-platform content campaigns.",
@@ -189,7 +192,7 @@ window.SITE_CONTENT = {
       id: "hunt-scanlon",
       company: "Hunt Scanlon Media",
       short: "Hunt Scanlon",
-      role: "Director of Finance & Marketing — Consultant",
+      role: "Director of Finance & Marketing (Consultant)",
       dates: "September 2025 – November 2025",
       location: "Greenwich, CT",
       industry: "Media & publishing",
@@ -210,7 +213,7 @@ window.SITE_CONTENT = {
       company: "INDASA USA",
       short: "INDASA",
       role: "Accounting & Marketing Manager",
-      dates: "April 2024 – August 2025",
+      dates: "April 2024 – September 2025",
       location: "Fairfield, NJ",
       industry: "Manufacturing",
       highlights: [
@@ -220,10 +223,11 @@ window.SITE_CONTENT = {
       duties: [
         "Led social media strategy.",
         "Coordinated trade shows and digital promotions.",
-        "Administered customer credit lines.",
+        "Administered customer credit lines and billing.",
         "Supported marketing campaigns and customer relationships.",
+        "Worked in Salesforce and Marketo.",
       ],
-      skills: ["Social strategy", "Trade shows", "Digital promotions", "Account management", "Credit administration"],
+      skills: ["Social strategy", "Trade shows", "Digital promotions", "Billing", "Credit administration", "Salesforce", "Marketo"],
       projects: ["indasa-social-growth", "trade-show-marketing"],
     },
     {
@@ -231,7 +235,7 @@ window.SITE_CONTENT = {
       company: "Kelly OCG",
       short: "Kelly OCG",
       role: "Marketing Specialist & Operations Manager",
-      dates: "December 2022 – December 2023",
+      dates: "August 2022 – December 2023",
       location: "",
       industry: "Recruitment marketing",
       highlights: [],
@@ -240,19 +244,20 @@ window.SITE_CONTENT = {
         "Supported email, social media, SEO and paid advertising initiatives.",
         "Managed job-advertising activities.",
         "Supported client accounts including Toyota, Nissan, Beckman Coulter, Aldevron and L'Oréal.",
+        "Managed marketing operations in Salesforce and Marketo.",
       ],
-      skills: ["Recruitment marketing", "Paid media support", "Email", "SEO", "Job advertising"],
+      skills: ["Recruitment marketing", "Paid media support", "Email", "SEO", "Job advertising", "Salesforce", "Marketo", "Operations"],
       projects: ["recruitment-campaigns"],
     },
     {
       id: "foundation",
       company: "The Nicholas Negron Mental Health Foundation",
       short: "NNMH Foundation",
-      role: "Founder & Social Media Manager",
-      dates: "May 2020 – Present",
+      role: "Founder / Treasurer / Social Media Manager",
+      dates: "2019 – Present",
       location: "",
       industry: "Nonprofit",
-      highlights: [],
+      highlights: ["Raised more than $40,000 in fundraising revenue."],
       duties: [
         "Founded and developed the organization's digital presence.",
         "Manage mental health awareness campaigns.",
@@ -260,8 +265,9 @@ window.SITE_CONTENT = {
         "Promote scholarship opportunities.",
         "Develop social media content.",
         "Organize and promote community events.",
+        "Manage the foundation's treasury.",
       ],
-      skills: ["Nonprofit leadership", "Campaign management", "Fundraising", "Community outreach", "Event marketing"],
+      skills: ["Nonprofit leadership", "Campaign management", "Fundraising", "Community outreach", "Event marketing", "Treasury"],
       projects: ["mental-health-awareness", "foundation-fundraising-events", "scholarship-awareness"],
     },
   ],
@@ -314,8 +320,8 @@ window.SITE_CONTENT = {
       execution: "",
       tools: [],
       results: [
-        { value: "+2,300%", label: "Organic impressions, within 90 days" },
-        { value: "+17,000%", label: "Social media engagement, within 90 days" },
+        { value: "+2,300%", label: "More than 2,300% growth in organic impressions, within 90 days" },
+        { value: "+17,000%", label: "More than 17,000% growth in social engagement, within 90 days" },
       ],
       gallery: [], videos: [], links: [], downloads: [],
     },
@@ -425,9 +431,9 @@ window.SITE_CONTENT = {
       title: "Mental Health Awareness Campaigns",
       org: "The Nicholas Negron Mental Health Foundation",
       categories: ["nonprofit", "social", "copy"],
-      date: "2020 – Present",
+      date: "2019 – Present",
       thumbWord: "AWARE",
-      overview: "Ongoing awareness campaigns and social content for the foundation I founded in 2020.",
+      overview: "Ongoing awareness campaigns and social content for the foundation I founded in 2019.",
       challenge: "", audience: "", strategy: "",
       role: ["Manage mental health awareness campaigns.", "Develop social media content."],
       execution: "", tools: [], results: [],
@@ -439,12 +445,12 @@ window.SITE_CONTENT = {
       title: "Fundraising & Event Marketing",
       org: "The Nicholas Negron Mental Health Foundation",
       categories: ["nonprofit", "strategy"],
-      date: "2020 – Present",
+      date: "2019 – Present",
       thumbWord: "TOGETHER",
       overview: "Promotion and coordination for the foundation's community events and fundraising, including the annual Skirmish for a Smile paintball fundraiser, the foundation's team at the AFSP Out of the Darkness Walk and trivia nights.",
       challenge: "", audience: "", strategy: "",
       role: ["Coordinate fundraising and community outreach.", "Organize and promote community events."],
-      execution: "", tools: [], results: [],
+      execution: "", tools: [], results: [{ value: "$40,000+", label: "Raised in fundraising revenue" }],
       gallery: [], videos: [], links: [{ label: "Foundation events", url: "https://www.nnmhf.org/events" }], downloads: [],
     },
     {
@@ -453,7 +459,7 @@ window.SITE_CONTENT = {
       title: "Scholarship Awareness Campaigns",
       org: "The Nicholas Negron Mental Health Foundation",
       categories: ["nonprofit", "social", "copy"],
-      date: "2020 – Present",
+      date: "2019 – Present",
       thumbWord: "SCHOLAR",
       overview: "Campaigns that make students aware of the foundation's scholarship opportunities.",
       challenge: "", audience: "", strategy: "",
@@ -570,14 +576,14 @@ window.SITE_CONTENT = {
       id: "strategy", name: "Marketing Strategy", glyph: "STR",
       items: ["Digital Marketing", "Campaign Development", "Brand Awareness", "Audience Growth", "Market Research", "Competitor Analysis", "Lead-Generation Research"],
       evidence: [
-        { text: "Built the multi-platform campaigns behind +2,300% organic impressions in 90 days.", ref: "sarno" },
+        { text: "Built the multi-platform campaigns behind a more than 2,300% rise in organic impressions in 90 days.", ref: "sarno" },
         { text: "Conducted lead-generation research for a law firm.", ref: "sarno" },
         { text: "Supported subscriber growth and audience engagement for a media publisher.", ref: "hunt-scanlon" },
       ],
     },
     {
       id: "creative", name: "Creative", glyph: "CRE",
-      items: ["Content Creation", "Social Media Strategy", "Copywriting", "Video Content", "Creative Direction", "Editorial Planning", "Website Content"],
+      items: ["Content Creation", "Social Media Strategy", "Copywriting", "Video Content", "Video Editing", "Creative Direction", "Editorial Planning", "Website Content", "Print Production", "3D Modeling"],
       evidence: [
         { text: "Managed website, blog and social content plus editorial calendars.", ref: "sarno" },
         { text: "Created attorney profiles and testimonial content.", ref: "sarno" },
@@ -586,7 +592,7 @@ window.SITE_CONTENT = {
     },
     {
       id: "analytics", name: "Analytics", glyph: "ANA",
-      items: ["Google Analytics", "Power BI", "Excel", "Campaign Reporting", "Performance Analysis", "A/B Testing", "Financial Reporting"],
+      items: ["Google Analytics 4", "Power BI", "Excel", "SQL (working knowledge)", "Campaign Reporting", "Performance Analysis", "A/B Testing", "Financial Reporting"],
       evidence: [
         { text: "Evaluated campaign performance across channels.", ref: "sarno" },
         { text: "Analyzed marketing and financial performance for executive decisions.", ref: "hunt-scanlon" },
@@ -595,7 +601,7 @@ window.SITE_CONTENT = {
     },
     {
       id: "channels", name: "Digital Channels", glyph: "CHN",
-      items: ["SEO", "Email Marketing", "Organic Social Media", "Paid Media Support", "Recruitment Marketing", "CRM & Marketing Automation"],
+      items: ["SEO", "Email Marketing", "Organic Social Media", "Paid Social", "Google Ads", "Subscription Performance Marketing", "Recruitment Marketing", "CRM & Marketing Automation"],
       evidence: [
         { text: "Ran email, social, SEO and branded content campaigns.", ref: "hunt-scanlon" },
         { text: "Supported email, social, SEO and paid advertising for recruitment clients.", ref: "kelly" },
@@ -604,13 +610,29 @@ window.SITE_CONTENT = {
     },
     {
       id: "business", name: "Business & Leadership", glyph: "LDR",
-      items: ["Project Coordination", "Budget Management", "Executive Reporting", "Event Coordination", "Cross-Functional Collaboration", "Nonprofit Leadership"],
+      items: ["Project Coordination", "Budget Management", "Billing", "Executive Reporting", "Event Marketing, Hosting & Planning", "Cross-Functional Collaboration", "Nonprofit Leadership"],
       evidence: [
         { text: "Managed a $6 million operating account and administered customer credit lines.", ref: "indasa" },
         { text: "Directed financial reporting, budgeting and forecasting.", ref: "hunt-scanlon" },
-        { text: "Founded and lead a mental health nonprofit since 2020.", ref: "foundation" },
+        { text: "Founded a mental health nonprofit in 2019 and serve as its treasurer; it has raised more than $40,000.", ref: "foundation" },
       ],
     },
+  ],
+
+  /* Tools & platforms, with years only where confirmed. */
+  tools: [
+    { group: "Social", items: ["Instagram", "TikTok", "Facebook", "YouTube", "X (Twitter)", "Sprout Social · 3 yrs", "Hootsuite · 3 yrs", "Later · 3 yrs"] },
+    { group: "Ads & analytics", items: ["Google Ads · 3 yrs", "Google Analytics 4", "Meta Ads", "Excel · 5+ yrs", "SQL · working knowledge"] },
+    { group: "CRM & automation", items: ["Salesforce · 2 yrs", "Marketo · 2 yrs", "HubSpot · 2 yrs"] },
+    { group: "Web & creative", items: ["WordPress · 5 yrs", "Adobe Creative Suite", "Microsoft Office", "Sony Vegas Pro · 7 yrs", "Blender (3D)"] },
+  ],
+  experienceYears: [
+    { value: "5", label: "years in marketing" },
+    { value: "7", label: "years editing video" },
+    { value: "5", label: "years managing social media" },
+    { value: "5+", label: "years in paid social & A/B testing" },
+    { value: "5", label: "years in event marketing" },
+    { value: "3", label: "years in subscription performance marketing" },
   ],
 
   certifications: [
@@ -625,30 +647,37 @@ window.SITE_CONTENT = {
 
   /* ---------------------------------------------------------------
      RESULTS — verified figures only
-     kind: "marketing" or "financial" (shown in separate bands)
+     kind: "marketing", "nonprofit" or "financial" (shown in separate bands)
      multiplier: used for the scale graphic (after ÷ before).
      --------------------------------------------------------------- */
   results: [
     {
       kind: "marketing", value: 2300, prefix: "+", suffix: "%",
-      label: "Organic impressions", sub: "Achieved within 90 days",
+      label: "Organic impressions", sub: "Up more than 2,300% within 90 days",
       org: "Sarno da Costa D'Aniello Maceri Webb LLC", multiplier: 24,
       context: "As temporary Marketing Director, I ran the firm's content program across website, blog and social channels. A 2,300% increase means the firm's organic impressions grew to roughly 24 times their starting level within 90 days.",
       project: "law-firm-organic-growth",
     },
     {
       kind: "marketing", value: 17000, prefix: "+", suffix: "%",
-      label: "Social media engagement", sub: "Achieved within 90 days",
+      label: "Social media engagement", sub: "Up more than 17,000% within 90 days",
       org: "Sarno da Costa D'Aniello Maceri Webb LLC", multiplier: 171,
       context: "Same firm, same 90 days. Attorney profiles, testimonial content and a steady editorial calendar took social engagement to about 171 times where it began.",
       project: "law-firm-organic-growth",
     },
     {
       kind: "marketing", value: 60, prefix: "+", suffix: "%",
-      label: "Social engagement & viewership", sub: "INDASA USA",
+      label: "Social engagement & viewership", sub: "Up 60%",
       org: "INDASA USA", multiplier: 1.6,
       context: "Leading social media strategy for an industrial abrasives manufacturer, I grew engagement and viewership by 60% — 1.6 times the previous level — alongside trade show and digital promotion work.",
       project: "indasa-social-growth",
+    },
+    {
+      kind: "nonprofit", value: 40000, prefix: "$", suffix: "+",
+      label: "Raised for mental health", sub: "More than $40,000 in fundraising revenue",
+      org: "The Nicholas Negron Mental Health Foundation", multiplier: 0,
+      context: "As founder and treasurer of The Nicholas Negron Mental Health Foundation, I've helped the foundation raise more than $40,000 in fundraising revenue — money that funds its work to end the stigma around mental illness.",
+      project: "foundation-fundraising-events",
     },
     {
       kind: "financial", value: 6000000, prefix: "$", suffix: "",
@@ -664,11 +693,11 @@ window.SITE_CONTENT = {
      --------------------------------------------------------------- */
   foundation: {
     name: "The Nicholas Negron Mental Health Foundation",
-    founded: "2020",
-    role: "Founder & Social Media Manager",
+    founded: "2019",
+    role: "Founder / Treasurer / Social Media Manager",
     logo: "assets/nnmhf-logo.webp",
     mission: "The foundation is dedicated to ending the stigma around mental illness — through awareness, community events, mental health education and scholarships.",
-    personal: "I started the foundation in May 2020 and have run its digital presence ever since — the campaigns, the events, the fundraising and the conversations that happen around them.",
+    personal: "I started the foundation in 2019 and have run its digital presence and its treasury ever since — the campaigns, the events, the fundraising and the conversations that happen around them. Together we've raised more than $40,000.",
     // From nnmhf.org. Edit freely; "link" is optional.
     initiatives: [
       { name: "Skirmish for a Smile", text: "Annual mental health paintball fundraiser held every August, with all proceeds going to mental health research and programs.", link: "https://www.nnmhf.org/events" },
