@@ -603,7 +603,13 @@ form.cf{background:var(--white);color:var(--black);padding:clamp(18px,3vw,32px);
 <style>
 #bgm{position:fixed;z-index:25;left:calc(16px + var(--sal));bottom:calc(16px + var(--sab));width:200px;background:var(--black);box-shadow:0 0 0 2px var(--cyan),8px 8px 0 var(--pink);animation:bgmIn .45s var(--ease) both}
 @keyframes bgmIn{from{opacity:0;transform:translateY(30px) skewX(-8deg)}}
-#bgm .bh{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;background:var(--white);color:var(--black)}
+#bgm .bh{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;background:var(--white);color:var(--black);cursor:grab;touch-action:none;user-select:none}
+#bgm.drag .bh{cursor:grabbing}
+#bgm.drag{box-shadow:0 0 0 2px var(--cyan),12px 12px 0 var(--pink);animation:none}
+#bgm.drag #bgmP{pointer-events:none}
+#bgm .bh .grip{flex:none;width:24px;height:32px;display:grid;place-items:center;background:none;color:#6a7396;cursor:grab}
+#bgm .bh .grip:hover{background:none;color:var(--black)}
+#bgm .grip:focus-visible{outline:3px solid var(--pink)}
 #bgm .bh b{font:400 14px/1 var(--disp);letter-spacing:.12em;white-space:nowrap}
 #bgm .bh span{flex:1;font:italic 700 14px/1.1 var(--cond);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bgm .bh button{width:44px;height:36px;display:grid;place-items:center;background:var(--black);color:var(--white)}
@@ -633,7 +639,7 @@ body.classic #bgm{left:auto;right:calc(16px + var(--sar))}
 @media (max-height:520px) and (orientation:landscape){#bgm{left:auto;right:calc(12px + var(--sar));bottom:calc(8px + var(--sab))}body.bgm .hints{display:none}}
 </style>
 <aside id="bgm" hidden aria-label="Background music">
-  <div class="bh"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>NOW PLAYING</b><span id="bgmT"></span><button id="bgmX" aria-label="Stop music"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3"/></svg></button></div>
+  <div class="bh" id="bgmH" title="Drag to move"><button class="grip" id="bgmGrip" aria-label="Move music player. Use arrow keys to move, Home to reset."><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="3" r="1.6"/><circle cx="10" cy="3" r="1.6"/><circle cx="4" cy="9" r="1.6"/><circle cx="10" cy="9" r="1.6"/><circle cx="4" cy="15" r="1.6"/><circle cx="10" cy="15" r="1.6"/></g></svg></button><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>NOW PLAYING</b><span id="bgmT"></span><button id="bgmX" aria-label="Stop music"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3"/></svg></button></div>
   <div id="bgmP"></div>
   <div class="bc"><button id="bgmMute" aria-pressed="false" aria-label="Mute music"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="bgmMuteX" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" opacity="0"/></svg></button><label class="sr" for="bgmVol">Music volume</label><input id="bgmVol" type="range" min="0" max="100" step="5"></div>
   <a id="bgmL" href="#" target="_blank" rel="noopener">Not playing? Listen on YouTube ↗</a>
@@ -668,8 +674,8 @@ body.classic #bgm{left:auto;right:calc(16px + var(--sar))}
   </div>
 </noscript>
 
-<script src="content.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="content.js?v=4"></script>
+<script src="app.js?v=4"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

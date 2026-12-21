@@ -84,7 +84,7 @@ const Music = {
     document.getElementById('bgmT').textContent = C.music.title || '';
     document.getElementById('bgmL').href = `https://www.youtube.com/watch?v=${this.id}`;
     document.getElementById('bgmVol').value = this.vol(); this.setMute(this.muted);
-    box.hidden = false; document.body.classList.add('bgm');
+    box.style.animation = ''; box.hidden = false; document.body.classList.add('bgm');
     track('Music', { state: 'on' });
   },
   vol() { const v = +(LS.get('mc-vol') ?? (C.music.volume ?? 35)); return Math.max(0, Math.min(100, isNaN(v) ? 35 : v)) },
@@ -159,6 +159,34 @@ const Snd = {
 $('#sndBtn').addEventListener('click', () => Snd.set(!Snd.on));
 $('#bgmX').addEventListener('click', () => Snd.set(false));
 $('#bgmVol').addEventListener('input', e => Music.setVol(+e.target.value));
+/* Movable music window: drag the header (mouse or touch) or focus the grip and use arrow keys. Position is remembered. */
+{
+  const box = $('#bgm'), hd = $('#bgmH'), grip = $('#bgmGrip');
+  const clamp = (x, y) => [Math.max(4, Math.min(innerWidth - box.offsetWidth - 4, x)), Math.max(4, Math.min(innerHeight - box.offsetHeight - 4, y))];
+  // play the entrance animation once per opening, so ending a drag doesn't replay it
+  box.addEventListener('animationend', () => box.style.animation = 'none');
+  const place = (x, y, save) => { [x, y] = clamp(x, y); Object.assign(box.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' }); if (save) LS.set('mc-bgm-pos', JSON.stringify([x / innerWidth, y / innerHeight])) };
+  const reset = () => { box.style.left = box.style.top = box.style.right = box.style.bottom = ''; LS.set('mc-bgm-pos', '') };
+  const restore = () => { try { const p = JSON.parse(LS.get('mc-bgm-pos') || 'null'); if (p) place(p[0] * innerWidth, p[1] * innerHeight) } catch (e) {} };
+  new MutationObserver(() => { if (!box.hidden) requestAnimationFrame(restore) }).observe(box, { attributes: true, attributeFilter: ['hidden'] });
+  addEventListener('resize', () => { if (!box.hidden && box.style.left) place(box.offsetLeft, box.offsetTop) });
+  let dx = 0, dy = 0, id = null;
+  hd.addEventListener('pointerdown', e => {
+    if (e.target.closest('#bgmX')) return;
+    dx = e.clientX - box.offsetLeft; dy = e.clientY - box.offsetTop; id = e.pointerId;
+    hd.setPointerCapture(id); box.classList.add('drag'); e.preventDefault();
+  });
+  hd.addEventListener('pointermove', e => { if (e.pointerId === id) place(e.clientX - dx, e.clientY - dy) });
+  const end = e => { if (e.pointerId !== id) return; id = null; box.classList.remove('drag'); place(box.offsetLeft, box.offsetTop, true) };
+  hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end);
+  hd.addEventListener('dblclick', e => { if (!e.target.closest('#bgmX')) reset() });
+  grip.addEventListener('keydown', e => {
+    const s = e.shiftKey ? 60 : 20, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+    if (e.key === 'Home') { e.preventDefault(); reset(); return }
+    if (!d) return; e.preventDefault(); e.stopPropagation();
+    place(box.offsetLeft + d[0], box.offsetTop + d[1], true);
+  });
+}
 $('#bgmMute').addEventListener('click', () => Music.setMute(!Music.muted));
 // Browsers only allow audio after a user gesture: restore a remembered "on" at the first interaction.
 if (Snd.on) { $('#sndBtn').setAttribute('aria-pressed', 'true'); $('#sndWave').setAttribute('opacity', '1'); addEventListener('pointerdown', function f() { removeEventListener('pointerdown', f); if (Snd.on) { if (Snd.init()) Snd.ctx.resume?.(); Snd.bed() } }, { once: true }) }
