@@ -193,7 +193,7 @@ window.SITE_CONTENT = {
       company: "Hunt Scanlon Media",
       short: "Hunt Scanlon",
       role: "Director of Finance & Marketing (Consultant)",
-      dates: "September 2025 – November 2025",
+      dates: "August 2025 – November 2025",
       location: "Greenwich, CT",
       industry: "Media & publishing",
       highlights: [],
