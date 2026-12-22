@@ -364,6 +364,7 @@ S.profile = () => {
     <div>
       <p class="lead">${esc(p.headline)}</p>
       <div class="prose blk">${p.bio.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+      ${P.linkedin ? `<div class="btns blk" style="margin-top:0"><a class="btn" href="${esc(P.linkedin)}" target="_blank" rel="noopener" data-track="Profile LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:8px;vertical-align:-3px"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>Connect on LinkedIn ↗</a></div>` : ''}
       ${has(p.mission) ? `<div class="blk"><h3 class="k">PERSONAL MISSION</h3><p class="quote">${esc(p.mission)}</p></div>` : ''}
     </div></div>
     <div class="cols reveal" style="margin-top:20px;max-width:1240px">
